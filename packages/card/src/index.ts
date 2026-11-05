@@ -1,0 +1,1 @@
+export { PrxCard } from './Card';
