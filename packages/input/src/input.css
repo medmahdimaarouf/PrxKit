@@ -1,0 +1,5 @@
+.prx-input-field { display: grid; gap: 6px; color: #374151; font: 14px/1.4 system-ui, sans-serif; }
+.prx-input { box-sizing: border-box; width: 100%; min-height: 36px; padding: 7px 10px; border: 1px solid #d1d5db; border-radius: 6px; font: inherit; color: #111827; }
+.prx-input:focus { outline: 2px solid #93c5fd; outline-offset: 1px; border-color: #2563eb; }
+.prx-input[aria-invalid="true"] { border-color: #dc2626; }
+.prx-input-hint { color: #6b7280; } .prx-input-error { color: #dc2626; }

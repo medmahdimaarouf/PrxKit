@@ -1,0 +1,21 @@
+.prx-button {
+  --prx-button-bg: #2563eb;
+  --prx-button-fg: #fff;
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  border: 1px solid transparent; border-radius: 6px; font: 600 14px/1.2 system-ui, sans-serif;
+  cursor: pointer; transition: background-color .15s ease, border-color .15s ease, box-shadow .15s ease;
+  background: var(--prx-button-bg); color: var(--prx-button-fg);
+}
+.prx-button:hover:not(:disabled) { filter: brightness(.94); }
+.prx-button:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+.prx-button:disabled { opacity: .55; cursor: not-allowed; }
+.prx-button--small { min-height: 30px; padding: 0 10px; font-size: 12px; }
+.prx-button--medium { min-height: 36px; padding: 0 14px; }
+.prx-button--large { min-height: 44px; padding: 0 18px; font-size: 15px; }
+.prx-button--secondary { --prx-button-bg: #fff; --prx-button-fg: #1f2937; border-color: #d1d5db; }
+.prx-button--ghost { --prx-button-bg: transparent; --prx-button-fg: #1f2937; }
+.prx-button--danger { --prx-button-bg: #dc2626; }
+.prx-button__icon { display: inline-flex; align-items: center; }
+.prx-button__spinner { width: 13px; height: 13px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: prx-spin .7s linear infinite; }
+@keyframes prx-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .prx-button { transition: none; } .prx-button__spinner { animation-duration: 1.5s; } }

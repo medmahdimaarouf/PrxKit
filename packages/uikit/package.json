@@ -1,0 +1,14 @@
+{
+  "name": "@proxtractor/uikit", "version": "0.1.0", "description": "Aggregate entry point for Proxtractor UI Kit components", "type": "module",
+  "main": "./dist/index.cjs", "module": "./dist/index.js", "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js", "require": "./dist/index.cjs" },
+    "./button": { "types": "./dist/button/index.d.ts", "import": "./dist/button/index.js", "require": "./dist/button/index.cjs" },
+    "./input": { "types": "./dist/input/index.d.ts", "import": "./dist/input/index.js", "require": "./dist/input/index.cjs" },
+    "./tabview": { "types": "./dist/tabview/index.d.ts", "import": "./dist/tabview/index.js", "require": "./dist/tabview/index.cjs" }
+  },
+  "files": ["dist"], "sideEffects": false,
+  "scripts": { "build": "vite build && tsc --noEmit false --emitDeclarationOnly --outDir dist", "typecheck": "tsc --noEmit", "clean": "rimraf dist", "link:global": "pnpm build && pnpm link --global" },
+  "dependencies": { "@proxtractor/uikit/button": "workspace:0.1.0", "@proxtractor/uikit/input": "workspace:0.1.0", "@proxtractor/uikit/tabview": "workspace:0.1.0" },
+  "peerDependencies": { "react": ">=18", "react-dom": ">=18" }
+}

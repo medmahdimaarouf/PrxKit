@@ -1,0 +1,6 @@
+.prx-tabview { color: #1f2937; font: 14px/1.5 system-ui, sans-serif; }
+.prx-tabview__list { display: flex; gap: 4px; border-bottom: 1px solid #e5e7eb; }
+.prx-tabview__list button { padding: 9px 12px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: #6b7280; cursor: pointer; font: inherit; }
+.prx-tabview__list button[aria-selected="true"] { color: #1d4ed8; border-bottom-color: #2563eb; }
+.prx-tabview__list button:disabled { opacity: .45; cursor: not-allowed; }
+.prx-tabview [role="tabpanel"] { padding: 14px 2px; }
