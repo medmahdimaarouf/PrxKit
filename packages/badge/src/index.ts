@@ -1,0 +1,1 @@
+export { PrxBadge } from './Badge';
