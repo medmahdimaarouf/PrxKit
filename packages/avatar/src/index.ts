@@ -1,0 +1,1 @@
+export { PrxAvatar } from './Avatar';
