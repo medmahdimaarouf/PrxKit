@@ -1,7 +1,7 @@
 import { IconChevronLeft, IconChevronRightFilled } from "@tabler/icons-react";
-import { CSSProperties } from "react";
+
 const IconSize = 22;
-const IconStyles: CSSProperties = {
+const IconStyles: React.CSSProperties = {
   color: "#64748b",
   cursor: "pointer",
 };

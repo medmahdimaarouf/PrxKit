@@ -1,0 +1,4 @@
+/* Use kit tokens with a fallback: var(--pxt-color-primary, #0b6e64). Document overrides in the MDX. */
+.pxt-{{name}} {
+  box-sizing: border-box;
+}

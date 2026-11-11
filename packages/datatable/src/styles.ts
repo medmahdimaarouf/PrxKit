@@ -1,30 +1,27 @@
-import { CSSProperties } from "react";
+export const styles: Record<string, React.CSSProperties> = {
+  table: {
+    width: "100%",
+    borderCollapse: "collapse",
+    background: '#f8fafc'
+  },
 
-export const styles: Record<string, CSSProperties> = {
+  headCell: {
+    padding: "4px 8px",
+    textAlign: "left",
+    borderBottom: "1px solid #ddd",
+  },
 
-    table: {
-        width: "100%",
-        borderCollapse: "collapse",
-        background: '#f8fafc'
-    },
+  cell: {
+    padding: "4px 8px",
+    borderBottom: "1px solid #eee",
+  },
 
-    headCell: {
-        padding: "4px 8px",
-        textAlign: "left",
-        borderBottom: "1px solid #ddd",
-    },
+  row: {
+    transition: "background .15s",
+  },
 
-    cell: {
-        padding: "4px 8px",
-        borderBottom: "1px solid #eee",
-    },
-
-    row: {
-        transition: "background .15s",
-    },
-
-    container: {
-        width: "100%",
-        overflowX: "auto",
-    }
+  container: {
+    width: "100%",
+    overflowX: "auto",
+  }
 };

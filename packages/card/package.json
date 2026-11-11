@@ -1,23 +1,40 @@
 {
-  "name": "@proxtractor/uikit/card",
+  "name": "@prxkit/card",
   "version": "0.1.0",
-  "description": "Card component for Proxtractor UI Kit",
+  "description": "Button component of the Proxtractor UI kit.",
+  "license": "UNLICENSED",
   "type": "module",
-  "main": "./dist/index.cjs",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
-  "exports": { "./style.css": "./dist/style.css", ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js", "require": "./dist/index.cjs" } },
-  "files": ["dist"],
-  "sideEffects": false,
-  "scripts": {
-    "dev": "vite build --watch",
-    "build": "vite build && tsc --noEmit false --emitDeclarationOnly --declaration --declarationMap false --outDir dist",
-    "typecheck": "tsc --noEmit",
-    "test:unit": "vitest run",
-    "lint": "tsc --noEmit",
-    "clean": "rimraf dist coverage",
-    "link:global": "pnpm build && pnpm link --global"
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
   },
-  "peerDependencies": { "react": ">=18", "react-dom": ">=18" },
-  "devDependencies": { "@types/react": "^19.2.2", "@types/react-dom": "^19.2.2", "react": "^19.2.0", "react-dom": "^19.2.0" }
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "scripts": {
+    "dev": "cross-env STORYBOOK_PACKAGE=button npm --prefix ../.. run dev",
+    "build": "vite build && tsc -p tsconfig.build.json",
+    "build:watch": "vite build --watch",
+    "typecheck": "tsc -p tsconfig.json",
+    "lint": "eslint --no-warn-ignored .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "test:e2e": "cross-env STORYBOOK_PACKAGE=button npm --prefix ../.. run test:e2e -- packages/button/e2e",
+    "clean": "node ../../scripts/clean.mjs",
+    "prepublishOnly": "node ../../scripts/no-publish.mjs"
+  }
 }

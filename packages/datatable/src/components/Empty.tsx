@@ -1,8 +1,6 @@
-import { ReactNode } from "react";
-
 import { usePrxDataTable } from "../context";
 
-export function Empty({ children }: { children: ReactNode }) {
+export function Empty({ children }: { children: React.ReactNode }) {
   const { data } = usePrxDataTable();
 
   if ((data || []).length) return null;

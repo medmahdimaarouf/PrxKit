@@ -1,2 +1,2 @@
-export { Button } from './Button';
-export type { ButtonProps, ButtonSize, ButtonVariant } from './Button';
+export { PrxButton } from './Button'
+export type { PrxButtonProps , ButtonSize, ButtonVariant } from './Button'

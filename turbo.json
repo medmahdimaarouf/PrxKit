@@ -1,12 +1,25 @@
 {
-  "$schema": "https://turborepo.dev/schema.json",
+  "$schema": "https://turborepo.com/schema.json",
+  "globalDependencies": ["tsconfig.base.json", "config/**", ".npmrc"],
   "tasks": {
-    "build": { "dependsOn": ["^build"], "outputs": ["dist/**"] },
-    "dev": { "cache": false, "persistent": true },
-    "typecheck": { "dependsOn": ["^build"], "outputs": [] },
-    "test:unit": { "dependsOn": ["^build"], "outputs": ["coverage/**"] },
-    "lint": { "dependsOn": ["^build"], "outputs": [] },
-    "clean": { "cache": false },
-    "link:global": { "dependsOn": ["build"], "cache": false }
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**"]
+    },
+    "build:watch": {
+      "cache": false,
+      "persistent": true
+    },
+    "typecheck": {
+      "dependsOn": ["^build"]
+    },
+    "lint": {},
+    "test": {},
+    "test:coverage": {
+      "outputs": ["coverage/**"]
+    },
+    "clean": {
+      "cache": false
+    }
   }
 }

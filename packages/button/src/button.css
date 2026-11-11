@@ -1,21 +1,132 @@
-.prx-button {
-  --prx-button-bg: #2563eb;
-  --prx-button-fg: #fff;
-  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
-  border: 1px solid transparent; border-radius: 6px; font: 600 14px/1.2 system-ui, sans-serif;
-  cursor: pointer; transition: background-color .15s ease, border-color .15s ease, box-shadow .15s ease;
-  background: var(--prx-button-bg); color: var(--prx-button-fg);
+/*
+ * Theming
+ * -------
+ * Prefer the kit-wide tokens (set them once on :root or any ancestor):
+ *   --pxt-color-primary, --pxt-color-primary-hover, --pxt-color-danger,
+ *   --pxt-color-danger-hover, --pxt-color-ink, --pxt-color-border, --pxt-color-focus,
+ *   --pxt-radius-md
+ * Per-component overrides (win over the tokens, also on hover):
+ *   --pxt-button-bg, --pxt-button-fg, --pxt-button-border, --pxt-button-radius
+ */
+.pxt-button {
+  --_bg: var(--pxt-color-primary, #0b6e64);
+  --_fg: #ffffff;
+  --_border: transparent;
+  --_height: 2.25rem;
+  --_pad: 0.875rem;
+  --_font: 0.9375rem;
+
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: var(--_height);
+  padding: 0 var(--_pad);
+  border: 1px solid var(--pxt-button-border, var(--_border));
+  border-radius: var(--pxt-button-radius, var(--pxt-radius-md, 6px));
+  background: var(--pxt-button-bg, var(--_bg));
+  color: var(--pxt-button-fg, var(--_fg));
+  font: inherit;
+  font-size: var(--_font);
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease;
 }
-.prx-button:hover:not(:disabled) { filter: brightness(.94); }
-.prx-button:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
-.prx-button:disabled { opacity: .55; cursor: not-allowed; }
-.prx-button--small { min-height: 30px; padding: 0 10px; font-size: 12px; }
-.prx-button--medium { min-height: 36px; padding: 0 14px; }
-.prx-button--large { min-height: 44px; padding: 0 18px; font-size: 15px; }
-.prx-button--secondary { --prx-button-bg: #fff; --prx-button-fg: #1f2937; border-color: #d1d5db; }
-.prx-button--ghost { --prx-button-bg: transparent; --prx-button-fg: #1f2937; }
-.prx-button--danger { --prx-button-bg: #dc2626; }
-.prx-button__icon { display: inline-flex; align-items: center; }
-.prx-button__spinner { width: 13px; height: 13px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: prx-spin .7s linear infinite; }
-@keyframes prx-spin { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { .prx-button { transition: none; } .prx-button__spinner { animation-duration: 1.5s; } }
+
+/* Variants */
+.pxt-button[data-variant='primary']:hover:not(:disabled) {
+  --_bg: var(--pxt-color-primary-hover, #095a52);
+}
+
+.pxt-button[data-variant='secondary'] {
+  --_bg: transparent;
+  --_fg: var(--pxt-color-ink, #14211f);
+  --_border: var(--pxt-color-border, #aebbb8);
+}
+.pxt-button[data-variant='secondary']:hover:not(:disabled) {
+  --_bg: color-mix(in srgb, var(--pxt-color-ink, #14211f) 6%, transparent);
+}
+
+.pxt-button[data-variant='ghost'] {
+  --_bg: transparent;
+  --_fg: var(--pxt-color-primary, #0b6e64);
+}
+.pxt-button[data-variant='ghost']:hover:not(:disabled) {
+  --_bg: color-mix(in srgb, var(--pxt-color-primary, #0b6e64) 10%, transparent);
+}
+
+.pxt-button[data-variant='danger'] {
+  --_bg: var(--pxt-color-danger, #b42318);
+}
+.pxt-button[data-variant='danger']:hover:not(:disabled) {
+  --_bg: var(--pxt-color-danger-hover, #912018);
+}
+
+/* Sizes */
+.pxt-button[data-size='sm'] {
+  --_height: 1.75rem;
+  --_pad: 0.625rem;
+  --_font: 0.8125rem;
+  gap: 0.375rem;
+}
+.pxt-button[data-size='lg'] {
+  --_height: 2.75rem;
+  --_pad: 1.25rem;
+  --_font: 1.0625rem;
+}
+
+.pxt-button[data-full-width] {
+  display: flex;
+  width: 100%;
+}
+
+/* States */
+.pxt-button:focus-visible {
+  outline: 2px solid var(--pxt-color-focus, #0b6e64);
+  outline-offset: 2px;
+}
+.pxt-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.pxt-button[data-loading] {
+  cursor: progress;
+  opacity: 0.85;
+}
+
+.pxt-button__icon {
+  display: inline-flex;
+  flex: none;
+}
+
+.pxt-button__spinner {
+  flex: none;
+  box-sizing: border-box;
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: pxt-button-spin 700ms linear infinite;
+}
+
+@keyframes pxt-button-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pxt-button {
+    transition: none;
+  }
+  .pxt-button__spinner {
+    animation-duration: 2s;
+  }
+}

@@ -1,0 +1,4 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "include": ["src", "e2e", "*.ts", "../../config/vitest.setup.ts", "stories/Input.stories.tsx"]
+}

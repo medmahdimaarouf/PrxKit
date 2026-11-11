@@ -1,0 +1,94 @@
+import { Canvas, Controls, Meta, Primary, Story } from '@storybook/addon-docs/blocks'
+import * as ButtonStories from '../stories/Button.stories'
+
+<Meta of={ButtonStories} />
+
+# Button
+
+A button starts an action: saving a form, confirming a dialog, running a query.
+If the action takes the person somewhere else, use a link instead.
+
+```bash
+npm link @proxtractor/uikit-button   # this package alone
+npm link @proxtractor/uikit          # the whole kit, then import from "@proxtractor/uikit/button"
+```
+
+```tsx
+import { Button } from '@proxtractor/uikit/button'
+
+;<Button onClick={save}>Save changes</Button>
+```
+
+<Primary />
+<Controls />
+
+## Variants
+
+Use one **primary** button per view. Pair it with **secondary** for the alternative
+and **ghost** for low-emphasis actions such as "Cancel". **Danger** is for actions that
+delete or cannot be undone, and its label should name what is lost.
+
+<Canvas of={ButtonStories.Secondary} />
+<Canvas of={ButtonStories.Ghost} />
+<Canvas of={ButtonStories.Danger} />
+
+## Sizes
+
+`md` is the default. Use `sm` inside dense toolbars and tables, and `lg` for the main
+action on a page that has little else on it.
+
+<Canvas of={ButtonStories.Small} />
+<Canvas of={ButtonStories.Large} />
+
+## Loading
+
+While `loading` is set the button is disabled, announces `aria-busy`, and swaps its left
+icon for a spinner. Keep the label so the button does not change width, and describe the
+action in progress ("Saving"), not the state ("Loading").
+
+<Canvas of={ButtonStories.Loading} />
+
+## Disabled
+
+Prefer leaving a button enabled and explaining what is missing when it is pressed.
+Disable it only when the action cannot work at all.
+
+<Canvas of={ButtonStories.Disabled} />
+
+## Icons
+
+`leftIcon` and `rightIcon` are decorative and hidden from assistive tech, so the label must
+still make sense on its own. For an icon-only button, pass an `aria-label` instead of children.
+
+<Canvas of={ButtonStories.WithIcons} />
+
+## Full width
+
+<Canvas of={ButtonStories.FullWidth} />
+
+## Interactive
+
+<Canvas of={ButtonStories.Interactive} />
+
+## Accessibility
+
+- Renders a native `<button>`: Tab focuses it, Enter and Space activate it.
+- `type` defaults to `"button"`, so a button inside a form never submits it unless you set `type="submit"`.
+- The focus ring uses `:focus-visible`, so it shows for keyboard users and not on mouse clicks.
+- Text and background colours meet WCAG AA contrast in every variant.
+- Spinner animation slows down when the user prefers reduced motion.
+
+## Theming
+
+Set the kit-wide tokens once, on `:root` or any wrapper:
+
+```css
+:root {
+  --pxt-color-primary: #5b3df5;
+  --pxt-color-primary-hover: #4a2fd1;
+  --pxt-radius-md: 10px;
+}
+```
+
+For a single button, override `--pxt-button-bg`, `--pxt-button-fg`, `--pxt-button-border`
+or `--pxt-button-radius`.

@@ -1,7 +1,6 @@
-import { ReactNode } from "react";
 import { styles } from "../styles";
 
-export function Table({ children, ...props }: { children: ReactNode }) {
+export function Table({ children, ...props }: { children: React.ReactNode }) {
   return (
     <div style={styles.container}>
       <table style={styles.table} {...props}>

@@ -1,5 +1,3 @@
-import { ReactNode } from "react";
-
 export interface PrxDataTableContextValue<T> {
   data: readonly T[];
   loading?: boolean;
@@ -8,24 +6,24 @@ export interface PrxDataTableContextValue<T> {
 export interface PrxDataTableRootProps<T> {
   data: readonly T[];
   loading?: boolean;
-  children: ReactNode;
+  children: React.ReactNode;
 }
 
 export interface PrxDataTableBodyProps<T> {
   children: (props: {
     item: T;
     index: number;
-  }) => ReactNode;
+  }) => React.ReactNode;
 }
 
 export interface PrxDataTableCellProps {
-  children?: ReactNode;
+  children?: React.ReactNode;
   colSpan?: number;
   align?: "left" | "center" | "right";
 }
 
 export interface PrxDataTableColumnProps {
-  children: ReactNode;
+  children: React.ReactNode;
   width?: string | number;
   align?: "left" | "center" | "right";
 }

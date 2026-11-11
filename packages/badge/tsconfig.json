@@ -1,1 +1,4 @@
-{ "extends": "../../tsconfig.base.json", "include": ["src", "vite.config.ts", "vitest.config.ts", "../badge/stories/Badge.stories.tsx"], "exclude": ["dist", "node_modules"] }
+{
+  "extends": "../../tsconfig.base.json",
+  "include": ["src", "e2e", "*.ts", "../../config/vitest.setup.ts"]
+}

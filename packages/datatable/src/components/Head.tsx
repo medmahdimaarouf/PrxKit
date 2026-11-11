@@ -1,5 +1,3 @@
-import { ReactNode } from "react";
-
-export function Head({ children }: { children: ReactNode }) {
+export function Head({ children }: { children: React.ReactNode }) {
   return <thead>{children}</thead>;
 }

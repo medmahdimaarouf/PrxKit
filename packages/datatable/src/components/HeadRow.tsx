@@ -1,5 +1,3 @@
-import { ReactNode } from "react";
-
-export function HeadRow({ children }: { children: ReactNode }) {
+export function HeadRow({ children }: { children: React.ReactNode }) {
   return <tr>{children}</tr>;
 }

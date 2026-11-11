@@ -1,6 +1,6 @@
 import { PrxDataTableProvider } from "../context";
 
-import { PrxDataTableRootProps } from "../types";
+import type { PrxDataTableRootProps } from "../types";
 
 export function Root<T>({ data, loading, children }: PrxDataTableRootProps<T>) {
   return (

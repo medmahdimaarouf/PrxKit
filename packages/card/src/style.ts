@@ -1,22 +1,20 @@
-import { CSSProperties } from "react";
+export const CardStyle: Record<string, React.CSSProperties> = {
+  container: {
+    border: "1px solid #e5e7eb",
+    borderRadius: 8,
+    overflow: "hidden",
+    background: "#fff",
+  },
 
-export const CardStyle: Record<string, CSSProperties> = {
-    container: {
-        border: "1px solid #e5e7eb",
-        borderRadius: 8,
-        overflow: "hidden",
-        background: "#fff",
-    },
+  header: {
+    padding: "12px 16px",
+    borderBottom: "1px solid #e5e7eb",
+    fontWeight: 600,
+  },
 
-    header: {
-        padding: "12px 16px",
-        borderBottom: "1px solid #e5e7eb",
-        fontWeight: 600,
-    },
-
-    body: {
-        padding: "16px",
-    },
+  body: {
+    padding: "16px",
+  },
 };
 /*
 export const CardStyle = {
