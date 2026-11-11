@@ -1,34 +1,73 @@
-import type { ButtonHTMLAttributes, ReactNode } from 'react';
-import './button.css';
+import { forwardRef } from 'react'
+import type { ButtonHTMLAttributes, ReactNode } from 'react'
+import './Button.css'
 
-export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
-export type ButtonSize = 'small' | 'medium' | 'large';
+export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger'
+export type ButtonSize = 'sm' | 'md' | 'lg'
 
-export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'color'> {
-  /** Visual treatment of the button. */
-  variant?: ButtonVariant;
-  /** Button size. */
-  size?: ButtonSize;
-  /** Shows a compact loading state and prevents interaction. */
-  loading?: boolean;
-  /** Optional leading content, such as an icon. */
-  leadingIcon?: ReactNode;
-  /** Optional trailing content, such as an icon. */
-  trailingIcon?: ReactNode;
+export interface PrxButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+  /** Visual weight of the button. Use one `primary` per view. */
+  variant?: ButtonVariant
+  /** Control height and padding. */
+  size?: ButtonSize
+  /** Shows a spinner, sets `aria-busy` and blocks clicks while work is in progress. */
+  loading?: boolean
+  /** Stretch to the full width of the container. */
+  fullWidth?: boolean
+  /** Decorative element shown before the label. Hidden from assistive tech. */
+  leftIcon?: ReactNode
+  /** Decorative element shown after the label. Hidden from assistive tech. */
+  rightIcon?: ReactNode
 }
 
-/** Accessible, themeable button primitive for Proxtractor applications. */
-export function Button({
-  variant = 'primary', size = 'medium', loading = false, disabled = false,
-  leadingIcon, trailingIcon, className = '', children, type = 'button', ...props
-}: ButtonProps) {
-  const classes = ['prx-button', `prx-button--${variant}`, `prx-button--${size}`, className].filter(Boolean).join(' ');
+/**
+ * Triggers an action. Renders a native `<button>`, so keyboard and form behaviour come for free.
+ * `type` defaults to `"button"` so it never submits a form by accident.
+ */
+export const PrxButton = forwardRef<HTMLButtonElement, PrxButtonProps>(function Button(
+  {
+    variant = 'primary',
+    size = 'md',
+    loading = false,
+    fullWidth = false,
+    leftIcon,
+    rightIcon,
+    disabled,
+    type = 'button',
+    className,
+    children,
+    ...rest
+  },
+  ref,
+) {
+  const classes = ['pxt-button', className].filter(Boolean).join(' ')
+
   return (
-    <button className={classes} type={type} disabled={disabled || loading} aria-busy={loading || undefined} {...props}>
-      {loading && <span className="prx-button__spinner" aria-hidden="true" />}
-      {!loading && leadingIcon && <span className="prx-button__icon" aria-hidden="true">{leadingIcon}</span>}
-      <span className="prx-button__label">{children}</span>
-      {!loading && trailingIcon && <span className="prx-button__icon" aria-hidden="true">{trailingIcon}</span>}
+    <button
+      {...rest}
+      ref={ref}
+      type={type}
+      className={classes}
+      disabled={disabled || loading}
+      aria-busy={loading || undefined}
+      data-variant={variant}
+      data-size={size}
+      data-full-width={fullWidth || undefined}
+      data-loading={loading || undefined}
+    >
+      {loading ? (
+        <span className="pxt-button__spinner" aria-hidden="true" />
+      ) : leftIcon ? (
+        <span className="pxt-button__icon" aria-hidden="true">
+          {leftIcon}
+        </span>
+      ) : null}
+      {children}
+      {rightIcon ? (
+        <span className="pxt-button__icon" aria-hidden="true">
+          {rightIcon}
+        </span>
+      ) : null}
     </button>
-  );
-}
+  )
+})

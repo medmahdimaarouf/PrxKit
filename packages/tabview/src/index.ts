@@ -1,0 +1,1 @@
+export { PrxTabView, PrxTab } from "./TabView";

@@ -1,0 +1,35 @@
+[12:15:29.555] [INFO] storybook v10.6.7
+[12:15:30.274] [DEBUG] Getting package.json info for C:/Users/msi/Desktop/ProXtractor/workspace/internal/uikit/prx-uikit-react/package.json...
+[12:15:30.700] [DEBUG] Could not determine @babel/preset-env version in use. In case of runtime errors with @babel/preset-env, you may need to set the babelRemoveBugfixes feature flag in your `main.ts` file.
+[12:15:31.233] [INFO] Starting...
+[12:15:31.520] [DEBUG] Starting preview..
+[12:15:31.626] [WARN] 🚨 Unable to index ./packages/button/docs/Button.mdx:
+  Error: Invariant failed: Could not find or load CSF file at path "./Button.stories" referenced by `of={}` in docs file "packages\button\docs\Button.mdx".
+
+- Does that file exist?
+- If so, is it a CSF file (`.stories.*`)?
+- If so, is it matched by the `stories` glob in `main.js`?
+- If so, has the file successfully loaded in Storybook and are its stories visible?
+    at invariant (file:///C:/Users/msi/Desktop/ProXtractor/workspace/internal/uikit/prx-uikit-react/node_modules/storybook/dist/_node-chunks/chunk-NWLLGJRB.js:20:11)
+    at _StoryIndexGenerator.extractDocs (file:///C:/Users/msi/Desktop/ProXtractor/workspace/internal/uikit/prx-uikit-react/node_modules/storybook/dist/core-server/index.js:16950:13)
+    at async file:///C:/Users/msi/Desktop/ProXtractor/workspace/internal/uikit/prx-uikit-react/node_modules/storybook/dist/core-server/index.js:16795:39
+    at async Promise.all (index 0)
+    at async Promise.all (index 1)
+    at async _StoryIndexGenerator.updateExtracted (file:///C:/Users/msi/Desktop/ProXtractor/workspace/internal/uikit/prx-uikit-react/node_modules/storybook/dist/core-server/index.js:16783:5)
+    at async _StoryIndexGenerator.ensureExtracted (file:///C:/Users/msi/Desktop/ProXtractor/workspace/internal/uikit/prx-uikit-react/node_modules/storybook/dist/core-server/index.js:16820:8)
+    at async _StoryIndexGenerator.initialize (file:///C:/Users/msi/Desktop/ProXtractor/workspace/internal/uikit/prx-uikit-react/node_modules/storybook/dist/core-server/index.js:16779:5)
+    at async file:///C:/Users/msi/Desktop/ProXtractor/workspace/internal/uikit/prx-uikit-react/node_modules/storybook/dist/core-server/presets/common-preset.js:2347:10
+[12:15:31.638] [ERROR] Failed to build the preview
+[12:15:31.645] [ERROR] Error: Unable to index ./packages/button/docs/Button.mdx
+    at _StoryIndexGenerator.getIndexAndStats (file:///C:/Users/msi/Desktop/ProXtractor/workspace/internal/uikit/prx-uikit-react/node_modules/storybook/dist/core-server/index.js:17055:15)
+    at async _StoryIndexGenerator.getIndex (file:///C:/Users/msi/Desktop/ProXtractor/workspace/internal/uikit/prx-uikit-react/node_modules/storybook/dist/core-server/index.js:17044:13)
+    at async BasicMinimalPluginContext.config (file:///C:/Users/msi/Desktop/ProXtractor/workspace/internal/uikit/prx-uikit-react/node_modules/@storybook/builder-vite/dist/_node-chunks/chunk-UEDSVI3A.js:188:19)
+    at async runConfigHook (file:///C:/Users/msi/Desktop/ProXtractor/workspace/internal/uikit/prx-uikit-react/node_modules/vite/dist/node/chunks/node.js:38201:15)
+    at async resolveConfig (file:///C:/Users/msi/Desktop/ProXtractor/workspace/internal/uikit/prx-uikit-react/node_modules/vite/dist/node/chunks/node.js:37607:11)
+    at async _createServer (file:///C:/Users/msi/Desktop/ProXtractor/workspace/internal/uikit/prx-uikit-react/node_modules/vite/dist/node/chunks/node.js:24755:65)
+    at async Module.start (file:///C:/Users/msi/Desktop/ProXtractor/workspace/internal/uikit/prx-uikit-react/node_modules/@storybook/builder-vite/dist/index.js:1801:17)
+    at async storybookDevServer (file:///C:/Users/msi/Desktop/ProXtractor/workspace/internal/uikit/prx-uikit-react/node_modules/storybook/dist/core-server/index.js:8584:59)
+    at async buildOrThrow (file:///C:/Users/msi/Desktop/ProXtractor/workspace/internal/uikit/prx-uikit-react/node_modules/storybook/dist/core-server/index.js:7269:12)
+    at async buildDevStandalone (file:///C:/Users/msi/Desktop/ProXtractor/workspace/internal/uikit/prx-uikit-react/node_modules/storybook/dist/core-server/index.js:9546:41)
+[12:15:31.655] [WARN] Broken build, fix the error above.
+You may need to refresh the browser.

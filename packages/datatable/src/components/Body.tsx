@@ -1,9 +1,8 @@
-import { PrxDataTableBodyProps } from '../types';
-
-import { usePrxDataTable } from '../context';
+import { usePrxDataTable } from '../context'
+import type { PrxDataTableBodyProps } from '../types'
 
 export function Body<T = any>({ children }: PrxDataTableBodyProps<T>) {
-  const { data } = usePrxDataTable<T>();
+  const { data } = usePrxDataTable<T>()
 
   return (
     <tbody
@@ -19,5 +18,5 @@ export function Body<T = any>({ children }: PrxDataTableBodyProps<T>) {
         }),
       )}
     </tbody>
-  );
+  )
 }

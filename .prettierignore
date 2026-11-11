@@ -1,0 +1,12 @@
+node_modules
+dist
+coverage
+storybook-static
+playwright-report
+test-results
+.turbo
+.artifacts
+package-lock.json
+README.md
+packages/*/README.md
+templates

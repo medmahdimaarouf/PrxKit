@@ -1,6 +1,6 @@
-import { PrxDataTableCellProps } from "../types";
 
 import { styles } from "../styles";
+import type { PrxDataTableCellProps } from "../types";
 
 export function Cell({ children, colSpan, align }: PrxDataTableCellProps) {
   return (

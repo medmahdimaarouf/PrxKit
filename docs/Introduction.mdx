@@ -1,0 +1,27 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Introduction" />
+
+# Proxtractor UI kit
+
+Reusable React components for Proxtractor. Each component is its own package
+(`@proxtractor/uikit-<name>`) that works alone, and the whole kit is available as
+`@proxtractor/uikit`, with one import path per component.
+
+```tsx
+import { Button } from '@proxtractor/uikit/button'
+```
+
+Nothing is published to a hosted registry. Run `npm run link:local` in the repo, then
+`npm link @proxtractor/uikit` in your app. The root README has the full guide.
+
+## How the stories are organised
+
+- Every component lives under **Components** in the sidebar.
+- Each component has a **Docs** page (usage, props, accessibility, theming) and one story per state.
+- The same stories drive the unit tests and the Playwright E2E tests, so what you see here is what is tested.
+
+## Theming
+
+Components read shared design tokens such as `--pxt-color-primary` and `--pxt-radius-md`.
+Set them once on `:root` and every component follows. Each component page lists the tokens it uses.

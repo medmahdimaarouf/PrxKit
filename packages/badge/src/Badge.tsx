@@ -6,7 +6,7 @@ interface BaseBadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
   children?: React.ReactNode;
 }
 
-interface BadgeProps extends BaseBadgeProps {
+export interface BadgeProps extends BaseBadgeProps {
   text?: string;
 }
 
