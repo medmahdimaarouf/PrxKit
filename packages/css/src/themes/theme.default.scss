@@ -1,0 +1,163 @@
+/* ==========================================================================
+   theme.default.scss  -  the DEFAULT (light) theme
+   --------------------------------------------------------------------------
+   Built from theme.example.scss. Applies with no class at all, or explicitly
+   with  <html class="theme-default">.
+   ========================================================================== */
+
+:root,
+.theme-default {
+  color-scheme: light;
+
+  /* ---------- Text ---------- */
+  --ds-text: var(--ds-palette-neutral-1000); /* Default text */
+  --ds-text-subtle: var(--ds-palette-neutral-800); /* Secondary text */
+  --ds-text-subtlest: var(--ds-palette-neutral-700); /* Hints, placeholders, captions */
+  --ds-text-disabled: var(--ds-palette-neutral-alpha-400); /* Text of disabled controls */
+  --ds-text-inverse: var(--ds-palette-neutral-0); /* Text on bold colored backgrounds */
+  --ds-text-selected: var(--ds-palette-blue-700); /* Text of a selected item */
+  --ds-text-brand: var(--ds-palette-blue-700); /* Brand colored text */
+  --ds-text-danger: var(--ds-palette-red-700); /* Error text */
+  --ds-text-warning: var(--ds-palette-orange-800); /* Warning text */
+  --ds-text-success: var(--ds-palette-green-800); /* Success text */
+  --ds-text-information: var(--ds-palette-blue-800); /* Information text */
+  --ds-text-discovery: var(--ds-palette-purple-800); /* New / discovery text */
+
+  /* ---------- Links ---------- */
+  --ds-link: var(--ds-palette-blue-700); /* Links */
+  --ds-link-pressed: var(--ds-palette-blue-800); /* Links while pressed */
+  --ds-link-visited: var(--ds-palette-purple-800); /* Visited links */
+
+  /* ---------- Icons ---------- */
+  --ds-icon: var(--ds-palette-neutral-800); /* Default icon */
+  --ds-icon-subtle: var(--ds-palette-neutral-700); /* Secondary icon */
+  --ds-icon-disabled: var(--ds-palette-neutral-alpha-400); /* Icon of disabled controls */
+  --ds-icon-inverse: var(--ds-palette-neutral-0); /* Icon on bold colored backgrounds */
+  --ds-icon-selected: var(--ds-palette-blue-700); /* Icon of a selected item */
+  --ds-icon-brand: var(--ds-palette-blue-700); /* Brand colored icon */
+  --ds-icon-danger: var(--ds-palette-red-600); /* Error icon */
+  --ds-icon-warning: var(--ds-palette-orange-600); /* Warning icon */
+  --ds-icon-success: var(--ds-palette-green-700); /* Success icon */
+  --ds-icon-information: var(--ds-palette-blue-600); /* Information icon */
+  --ds-icon-discovery: var(--ds-palette-purple-700); /* New / discovery icon */
+
+  /* ---------- Borders ---------- */
+  --ds-border: var(--ds-palette-neutral-alpha-300); /* Default borders and dividers */
+  --ds-border-bold: var(--ds-palette-neutral-600); /* Stronger borders */
+  --ds-border-focused: var(--ds-palette-blue-500); /* Focus ring color */
+  --ds-border-input: var(--ds-palette-neutral-500); /* Border of form fields */
+  --ds-border-disabled: var(--ds-palette-neutral-alpha-200); /* Border of disabled controls */
+  --ds-border-selected: var(--ds-palette-blue-700); /* Border of a selected item */
+  --ds-border-brand: var(--ds-palette-blue-700); /* Brand colored border */
+  --ds-border-danger: var(--ds-palette-red-600); /* Error border */
+  --ds-border-warning: var(--ds-palette-orange-600); /* Warning border */
+  --ds-border-success: var(--ds-palette-green-600); /* Success border */
+  --ds-border-information: var(--ds-palette-blue-600); /* Information border */
+  --ds-border-discovery: var(--ds-palette-purple-600); /* New / discovery border */
+
+  /* ---------- Backgrounds - neutral ---------- */
+  --ds-background-neutral: var(--ds-palette-neutral-alpha-200); /* Neutral fill (tags, chips, secondary buttons) */
+  --ds-background-neutral-hovered: var(--ds-palette-neutral-alpha-300); /* ... while hovered */
+  --ds-background-neutral-pressed: var(--ds-palette-neutral-alpha-400); /* ... while pressed */
+  --ds-background-neutral-subtle: transparent; /* Invisible until hovered (menu items, ghost buttons) */
+  --ds-background-neutral-subtle-hovered: var(--ds-palette-neutral-alpha-200); /* ... while hovered */
+  --ds-background-neutral-subtle-pressed: var(--ds-palette-neutral-alpha-300); /* ... while pressed */
+  --ds-background-neutral-bold: var(--ds-palette-neutral-800); /* Strong neutral fill (dark button) */
+  --ds-background-neutral-bold-hovered: var(--ds-palette-neutral-900); /* ... while hovered */
+  --ds-background-neutral-bold-pressed: var(--ds-palette-neutral-1000); /* ... while pressed */
+
+  /* ---------- Backgrounds - selected and brand ---------- */
+  --ds-background-selected: var(--ds-palette-blue-100); /* Selected item, soft */
+  --ds-background-selected-hovered: var(--ds-palette-blue-200); /* ... while hovered */
+  --ds-background-selected-pressed: var(--ds-palette-blue-300); /* ... while pressed */
+  --ds-background-selected-bold: var(--ds-palette-blue-700); /* Selected item, strong */
+  --ds-background-selected-bold-hovered: var(--ds-palette-blue-800); /* ... while hovered */
+  --ds-background-selected-bold-pressed: var(--ds-palette-blue-900); /* ... while pressed */
+  --ds-background-brand-bold: var(--ds-palette-blue-700); /* Primary button */
+  --ds-background-brand-bold-hovered: var(--ds-palette-blue-800); /* ... while hovered */
+  --ds-background-brand-bold-pressed: var(--ds-palette-blue-900); /* ... while pressed */
+
+  /* ---------- Backgrounds - status ---------- */
+  --ds-background-danger: var(--ds-palette-red-100); /* Soft error fill (banners, inline messages) */
+  --ds-background-danger-bold: var(--ds-palette-red-700); /* Strong error fill (buttons, lozenges) */
+  --ds-background-danger-bold-hovered: var(--ds-palette-red-800); /* ... while hovered */
+  --ds-background-danger-bold-pressed: var(--ds-palette-red-900); /* ... while pressed */
+  --ds-background-warning: var(--ds-palette-yellow-100); /* Soft warning fill (banners, inline messages) */
+  --ds-background-warning-bold: var(--ds-palette-yellow-300); /* Strong warning fill (buttons, lozenges) */
+  --ds-background-warning-bold-hovered: var(--ds-palette-yellow-400); /* ... while hovered */
+  --ds-background-warning-bold-pressed: var(--ds-palette-yellow-500); /* ... while pressed */
+  --ds-background-success: var(--ds-palette-green-100); /* Soft success fill (banners, inline messages) */
+  --ds-background-success-bold: var(--ds-palette-green-700); /* Strong success fill (buttons, lozenges) */
+  --ds-background-success-bold-hovered: var(--ds-palette-green-800); /* ... while hovered */
+  --ds-background-success-bold-pressed: var(--ds-palette-green-900); /* ... while pressed */
+  --ds-background-information: var(--ds-palette-blue-100); /* Soft information fill (banners, inline messages) */
+  --ds-background-information-bold: var(--ds-palette-blue-700); /* Strong information fill (buttons, lozenges) */
+  --ds-background-information-bold-hovered: var(--ds-palette-blue-800); /* ... while hovered */
+  --ds-background-information-bold-pressed: var(--ds-palette-blue-900); /* ... while pressed */
+  --ds-background-discovery: var(--ds-palette-purple-100); /* Soft new / discovery fill (banners, inline messages) */
+  --ds-background-discovery-bold: var(--ds-palette-purple-700); /* Strong new / discovery fill (buttons, lozenges) */
+  --ds-background-discovery-bold-hovered: var(--ds-palette-purple-800); /* ... while hovered */
+  --ds-background-discovery-bold-pressed: var(--ds-palette-purple-900); /* ... while pressed */
+
+  /* ---------- Backgrounds - form fields ---------- */
+  --ds-background-input: var(--ds-palette-neutral-0); /* Input / select / textarea */
+  --ds-background-input-hovered: var(--ds-palette-neutral-100); /* ... while hovered */
+  --ds-background-input-pressed: var(--ds-palette-neutral-0); /* ... while focused / pressed */
+  --ds-background-disabled: var(--ds-palette-neutral-alpha-100); /* Disabled controls */
+
+  /* ---------- Surfaces (page, cards, popups) ---------- */
+  --ds-surface: var(--ds-palette-neutral-0); /* Page background */
+  --ds-surface-hovered: var(--ds-palette-neutral-200); /* ... while hovered */
+  --ds-surface-pressed: var(--ds-palette-neutral-300); /* ... while pressed */
+  --ds-surface-sunken: var(--ds-palette-neutral-100); /* Recessed areas (columns, wells) */
+  --ds-surface-raised: var(--ds-palette-neutral-0); /* Cards */
+  --ds-surface-raised-hovered: var(--ds-palette-neutral-200); /* ... while hovered */
+  --ds-surface-raised-pressed: var(--ds-palette-neutral-300); /* ... while pressed */
+  --ds-surface-overlay: var(--ds-palette-neutral-0); /* Dropdowns, popups, modals */
+  --ds-surface-overlay-hovered: var(--ds-palette-neutral-200); /* ... while hovered */
+  --ds-surface-overlay-pressed: var(--ds-palette-neutral-300); /* ... while pressed */
+  --ds-blanket: var(--ds-palette-neutral-alpha-500); /* Dim layer behind modals */
+
+  /* ---------- Shadows ---------- */
+  --ds-shadow-raised: 0 1px 1px #091e4240, 0 0 1px #091e424f; /* Cards */
+  --ds-shadow-overflow: 0 0 8px #091e4229, 0 0 1px #091e421f; /* Scrolling edges */
+  --ds-shadow-overlay: 0 8px 12px #091e4226, 0 0 1px #091e424f; /* Popups and modals */
+
+  /* ---------- Typography ---------- */
+  --ds-font-family: var(--ds-font-family-sans); /* Main font */
+  --ds-font-family-code: var(--ds-font-family-code); /* Code font */
+  --ds-font-weight-body: var(--ds-font-weight-regular); /* Weight of normal text */
+  --ds-font-weight-strong: var(--ds-font-weight-semibold); /* Weight of bold text and labels */
+  --ds-font-weight-heading: var(--ds-font-weight-semibold); /* Weight of headings */
+  --ds-font-size-body: var(--ds-font-size-100); /* Normal text size */
+  --ds-font-size-small: var(--ds-font-size-075); /* Small text size */
+  --ds-font-size-h1: var(--ds-font-size-600); /* Heading 1 */
+  --ds-font-size-h2: var(--ds-font-size-500); /* Heading 2 */
+  --ds-font-size-h3: var(--ds-font-size-400); /* Heading 3 */
+  --ds-font-size-h4: var(--ds-font-size-300); /* Heading 4 */
+  --ds-font-size-h5: var(--ds-font-size-200); /* Heading 5 */
+  --ds-font-size-h6: var(--ds-font-size-100); /* Heading 6 */
+  --ds-line-height-body: var(--ds-line-height-normal); /* Line height of normal text */
+  --ds-line-height-heading: var(--ds-line-height-tight); /* Line height of headings */
+
+  /* ---------- Shape and size ---------- */
+  --ds-radius-small: var(--ds-radius-050); /* Tags, checkboxes */
+  --ds-radius-medium: var(--ds-radius-100); /* Buttons, inputs */
+  --ds-radius-large: var(--ds-radius-200); /* Cards, modals */
+  --ds-radius-full: var(--ds-radius-pill); /* Pills, avatars */
+  --ds-border-width: var(--ds-border-width-100); /* Normal border thickness */
+  --ds-border-width-selected: var(--ds-border-width-200); /* Border of a selected item */
+  --ds-border-width-focused: var(--ds-border-width-200); /* Border of a focused field */
+  --ds-focus-ring-width: var(--ds-border-width-200); /* Thickness of the keyboard focus ring */
+  --ds-focus-ring-offset: var(--ds-space-025); /* Gap between element and focus ring */
+  --ds-control-height: var(--ds-space-400); /* Height of buttons and inputs */
+  --ds-control-padding-x: var(--ds-space-150); /* Left/right padding inside buttons and inputs */
+  --ds-control-gap: var(--ds-space-100); /* Gap between icon and label inside a control */
+
+  /* ---------- Spacing ---------- */
+  --ds-gap-small: var(--ds-space-100); /* Tight gap (between related items) */
+  --ds-gap-medium: var(--ds-space-200); /* Normal gap */
+  --ds-gap-large: var(--ds-space-300); /* Big gap (between sections) */
+  --ds-card-padding: var(--ds-space-200); /* Padding inside cards */
+  --ds-page-padding: var(--ds-space-300); /* Padding around page content */
+}

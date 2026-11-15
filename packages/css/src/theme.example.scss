@@ -1,0 +1,178 @@
+/* ==========================================================================
+   theme.example.scss  -  TEMPLATE for a theme (this file is not imported)
+   --------------------------------------------------------------------------
+   Every meaningful ("semantic") variable the system uses is listed below with
+   the value TODO. To make a new theme:
+
+     1. Copy this file, e.g. to theme.ocean.scss
+     2. Rename the class .theme-example to .theme-ocean
+     3. Replace every TODO with a value. Most of the time that is a raw token
+        from tokens.scss, e.g.  var(--ds-palette-blue-700)  or  var(--ds-space-200)
+        (each line has a hint saying what the default theme uses)
+     4. Add  @use "./theme.ocean";  to index.scss
+     5. Switch it on:  <html class="theme-ocean">
+
+   Good to know
+   - A theme must list ALL the variables below, so nothing is inherited from
+     another theme by accident.
+   - You can also change raw tokens inside the same block, for example a new
+     brand color:  --ds-palette-blue-700: #6b21a8;   (everything that points at
+     blue-700 follows it, but only for variables declared in this same block)
+   - Search the file for TODO to find what is still not filled in.
+   ========================================================================== */
+
+.theme-example {
+  color-scheme: TODO; /* light or dark */
+
+  /* ---------- Text ---------- */
+  --ds-text: TODO; /* Default text. Default theme: var(--ds-palette-neutral-1000) */
+  --ds-text-subtle: TODO; /* Secondary text. Default theme: var(--ds-palette-neutral-800) */
+  --ds-text-subtlest: TODO; /* Hints, placeholders, captions. Default theme: var(--ds-palette-neutral-700) */
+  --ds-text-disabled: TODO; /* Text of disabled controls. Default theme: var(--ds-palette-neutral-alpha-400) */
+  --ds-text-inverse: TODO; /* Text on bold colored backgrounds. Default theme: var(--ds-palette-neutral-0) */
+  --ds-text-selected: TODO; /* Text of a selected item. Default theme: var(--ds-palette-blue-700) */
+  --ds-text-brand: TODO; /* Brand colored text. Default theme: var(--ds-palette-blue-700) */
+  --ds-text-danger: TODO; /* Error text. Default theme: var(--ds-palette-red-700) */
+  --ds-text-warning: TODO; /* Warning text. Default theme: var(--ds-palette-orange-800) */
+  --ds-text-success: TODO; /* Success text. Default theme: var(--ds-palette-green-800) */
+  --ds-text-information: TODO; /* Information text. Default theme: var(--ds-palette-blue-800) */
+  --ds-text-discovery: TODO; /* New / discovery text. Default theme: var(--ds-palette-purple-800) */
+
+  /* ---------- Links ---------- */
+  --ds-link: TODO; /* Links. Default theme: var(--ds-palette-blue-700) */
+  --ds-link-pressed: TODO; /* Links while pressed. Default theme: var(--ds-palette-blue-800) */
+  --ds-link-visited: TODO; /* Visited links. Default theme: var(--ds-palette-purple-800) */
+
+  /* ---------- Icons ---------- */
+  --ds-icon: TODO; /* Default icon. Default theme: var(--ds-palette-neutral-800) */
+  --ds-icon-subtle: TODO; /* Secondary icon. Default theme: var(--ds-palette-neutral-700) */
+  --ds-icon-disabled: TODO; /* Icon of disabled controls. Default theme: var(--ds-palette-neutral-alpha-400) */
+  --ds-icon-inverse: TODO; /* Icon on bold colored backgrounds. Default theme: var(--ds-palette-neutral-0) */
+  --ds-icon-selected: TODO; /* Icon of a selected item. Default theme: var(--ds-palette-blue-700) */
+  --ds-icon-brand: TODO; /* Brand colored icon. Default theme: var(--ds-palette-blue-700) */
+  --ds-icon-danger: TODO; /* Error icon. Default theme: var(--ds-palette-red-600) */
+  --ds-icon-warning: TODO; /* Warning icon. Default theme: var(--ds-palette-orange-600) */
+  --ds-icon-success: TODO; /* Success icon. Default theme: var(--ds-palette-green-700) */
+  --ds-icon-information: TODO; /* Information icon. Default theme: var(--ds-palette-blue-600) */
+  --ds-icon-discovery: TODO; /* New / discovery icon. Default theme: var(--ds-palette-purple-700) */
+
+  /* ---------- Borders ---------- */
+  --ds-border: TODO; /* Default borders and dividers. Default theme: var(--ds-palette-neutral-alpha-300) */
+  --ds-border-bold: TODO; /* Stronger borders. Default theme: var(--ds-palette-neutral-600) */
+  --ds-border-focused: TODO; /* Focus ring color. Default theme: var(--ds-palette-blue-500) */
+  --ds-border-input: TODO; /* Border of form fields. Default theme: var(--ds-palette-neutral-500) */
+  --ds-border-disabled: TODO; /* Border of disabled controls. Default theme: var(--ds-palette-neutral-alpha-200) */
+  --ds-border-selected: TODO; /* Border of a selected item. Default theme: var(--ds-palette-blue-700) */
+  --ds-border-brand: TODO; /* Brand colored border. Default theme: var(--ds-palette-blue-700) */
+  --ds-border-danger: TODO; /* Error border. Default theme: var(--ds-palette-red-600) */
+  --ds-border-warning: TODO; /* Warning border. Default theme: var(--ds-palette-orange-600) */
+  --ds-border-success: TODO; /* Success border. Default theme: var(--ds-palette-green-600) */
+  --ds-border-information: TODO; /* Information border. Default theme: var(--ds-palette-blue-600) */
+  --ds-border-discovery: TODO; /* New / discovery border. Default theme: var(--ds-palette-purple-600) */
+
+  /* ---------- Backgrounds - neutral ---------- */
+  --ds-background-neutral: TODO; /* Neutral fill (tags, chips, secondary buttons). Default theme: var(--ds-palette-neutral-alpha-200) */
+  --ds-background-neutral-hovered: TODO; /* ... while hovered. Default theme: var(--ds-palette-neutral-alpha-300) */
+  --ds-background-neutral-pressed: TODO; /* ... while pressed. Default theme: var(--ds-palette-neutral-alpha-400) */
+  --ds-background-neutral-subtle: TODO; /* Invisible until hovered (menu items, ghost buttons). Default theme: transparent */
+  --ds-background-neutral-subtle-hovered: TODO; /* ... while hovered. Default theme: var(--ds-palette-neutral-alpha-200) */
+  --ds-background-neutral-subtle-pressed: TODO; /* ... while pressed. Default theme: var(--ds-palette-neutral-alpha-300) */
+  --ds-background-neutral-bold: TODO; /* Strong neutral fill (dark button). Default theme: var(--ds-palette-neutral-800) */
+  --ds-background-neutral-bold-hovered: TODO; /* ... while hovered. Default theme: var(--ds-palette-neutral-900) */
+  --ds-background-neutral-bold-pressed: TODO; /* ... while pressed. Default theme: var(--ds-palette-neutral-1000) */
+
+  /* ---------- Backgrounds - selected and brand ---------- */
+  --ds-background-selected: TODO; /* Selected item, soft. Default theme: var(--ds-palette-blue-100) */
+  --ds-background-selected-hovered: TODO; /* ... while hovered. Default theme: var(--ds-palette-blue-200) */
+  --ds-background-selected-pressed: TODO; /* ... while pressed. Default theme: var(--ds-palette-blue-300) */
+  --ds-background-selected-bold: TODO; /* Selected item, strong. Default theme: var(--ds-palette-blue-700) */
+  --ds-background-selected-bold-hovered: TODO; /* ... while hovered. Default theme: var(--ds-palette-blue-800) */
+  --ds-background-selected-bold-pressed: TODO; /* ... while pressed. Default theme: var(--ds-palette-blue-900) */
+  --ds-background-brand-bold: TODO; /* Primary button. Default theme: var(--ds-palette-blue-700) */
+  --ds-background-brand-bold-hovered: TODO; /* ... while hovered. Default theme: var(--ds-palette-blue-800) */
+  --ds-background-brand-bold-pressed: TODO; /* ... while pressed. Default theme: var(--ds-palette-blue-900) */
+
+  /* ---------- Backgrounds - status ---------- */
+  --ds-background-danger: TODO; /* Soft error fill (banners, inline messages). Default theme: var(--ds-palette-red-100) */
+  --ds-background-danger-bold: TODO; /* Strong error fill (buttons, lozenges). Default theme: var(--ds-palette-red-700) */
+  --ds-background-danger-bold-hovered: TODO; /* ... while hovered. Default theme: var(--ds-palette-red-800) */
+  --ds-background-danger-bold-pressed: TODO; /* ... while pressed. Default theme: var(--ds-palette-red-900) */
+  --ds-background-warning: TODO; /* Soft warning fill (banners, inline messages). Default theme: var(--ds-palette-yellow-100) */
+  --ds-background-warning-bold: TODO; /* Strong warning fill (buttons, lozenges). Default theme: var(--ds-palette-yellow-300) */
+  --ds-background-warning-bold-hovered: TODO; /* ... while hovered. Default theme: var(--ds-palette-yellow-400) */
+  --ds-background-warning-bold-pressed: TODO; /* ... while pressed. Default theme: var(--ds-palette-yellow-500) */
+  --ds-background-success: TODO; /* Soft success fill (banners, inline messages). Default theme: var(--ds-palette-green-100) */
+  --ds-background-success-bold: TODO; /* Strong success fill (buttons, lozenges). Default theme: var(--ds-palette-green-700) */
+  --ds-background-success-bold-hovered: TODO; /* ... while hovered. Default theme: var(--ds-palette-green-800) */
+  --ds-background-success-bold-pressed: TODO; /* ... while pressed. Default theme: var(--ds-palette-green-900) */
+  --ds-background-information: TODO; /* Soft information fill (banners, inline messages). Default theme: var(--ds-palette-blue-100) */
+  --ds-background-information-bold: TODO; /* Strong information fill (buttons, lozenges). Default theme: var(--ds-palette-blue-700) */
+  --ds-background-information-bold-hovered: TODO; /* ... while hovered. Default theme: var(--ds-palette-blue-800) */
+  --ds-background-information-bold-pressed: TODO; /* ... while pressed. Default theme: var(--ds-palette-blue-900) */
+  --ds-background-discovery: TODO; /* Soft new / discovery fill (banners, inline messages). Default theme: var(--ds-palette-purple-100) */
+  --ds-background-discovery-bold: TODO; /* Strong new / discovery fill (buttons, lozenges). Default theme: var(--ds-palette-purple-700) */
+  --ds-background-discovery-bold-hovered: TODO; /* ... while hovered. Default theme: var(--ds-palette-purple-800) */
+  --ds-background-discovery-bold-pressed: TODO; /* ... while pressed. Default theme: var(--ds-palette-purple-900) */
+
+  /* ---------- Backgrounds - form fields ---------- */
+  --ds-background-input: TODO; /* Input / select / textarea. Default theme: var(--ds-palette-neutral-0) */
+  --ds-background-input-hovered: TODO; /* ... while hovered. Default theme: var(--ds-palette-neutral-100) */
+  --ds-background-input-pressed: TODO; /* ... while focused / pressed. Default theme: var(--ds-palette-neutral-0) */
+  --ds-background-disabled: TODO; /* Disabled controls. Default theme: var(--ds-palette-neutral-alpha-100) */
+
+  /* ---------- Surfaces (page, cards, popups) ---------- */
+  --ds-surface: TODO; /* Page background. Default theme: var(--ds-palette-neutral-0) */
+  --ds-surface-hovered: TODO; /* ... while hovered. Default theme: var(--ds-palette-neutral-200) */
+  --ds-surface-pressed: TODO; /* ... while pressed. Default theme: var(--ds-palette-neutral-300) */
+  --ds-surface-sunken: TODO; /* Recessed areas (columns, wells). Default theme: var(--ds-palette-neutral-100) */
+  --ds-surface-raised: TODO; /* Cards. Default theme: var(--ds-palette-neutral-0) */
+  --ds-surface-raised-hovered: TODO; /* ... while hovered. Default theme: var(--ds-palette-neutral-200) */
+  --ds-surface-raised-pressed: TODO; /* ... while pressed. Default theme: var(--ds-palette-neutral-300) */
+  --ds-surface-overlay: TODO; /* Dropdowns, popups, modals. Default theme: var(--ds-palette-neutral-0) */
+  --ds-surface-overlay-hovered: TODO; /* ... while hovered. Default theme: var(--ds-palette-neutral-200) */
+  --ds-surface-overlay-pressed: TODO; /* ... while pressed. Default theme: var(--ds-palette-neutral-300) */
+  --ds-blanket: TODO; /* Dim layer behind modals. Default theme: var(--ds-palette-neutral-alpha-500) */
+
+  /* ---------- Shadows ---------- */
+  --ds-shadow-raised: TODO; /* Cards. Default theme: 0 1px 1px #091e4240, 0 0 1px #091e424f */
+  --ds-shadow-overflow: TODO; /* Scrolling edges. Default theme: 0 0 8px #091e4229, 0 0 1px #091e421f */
+  --ds-shadow-overlay: TODO; /* Popups and modals. Default theme: 0 8px 12px #091e4226, 0 0 1px #091e424f */
+
+  /* ---------- Typography ---------- */
+  --ds-font-family: TODO; /* Main font. Default theme: var(--ds-font-family-sans) */
+  --ds-font-family-code: TODO; /* Code font. Default theme: var(--ds-font-family-code) */
+  --ds-font-weight-body: TODO; /* Weight of normal text. Default theme: var(--ds-font-weight-regular) */
+  --ds-font-weight-strong: TODO; /* Weight of bold text and labels. Default theme: var(--ds-font-weight-semibold) */
+  --ds-font-weight-heading: TODO; /* Weight of headings. Default theme: var(--ds-font-weight-semibold) */
+  --ds-font-size-body: TODO; /* Normal text size. Default theme: var(--ds-font-size-100) */
+  --ds-font-size-small: TODO; /* Small text size. Default theme: var(--ds-font-size-075) */
+  --ds-font-size-h1: TODO; /* Heading 1. Default theme: var(--ds-font-size-600) */
+  --ds-font-size-h2: TODO; /* Heading 2. Default theme: var(--ds-font-size-500) */
+  --ds-font-size-h3: TODO; /* Heading 3. Default theme: var(--ds-font-size-400) */
+  --ds-font-size-h4: TODO; /* Heading 4. Default theme: var(--ds-font-size-300) */
+  --ds-font-size-h5: TODO; /* Heading 5. Default theme: var(--ds-font-size-200) */
+  --ds-font-size-h6: TODO; /* Heading 6. Default theme: var(--ds-font-size-100) */
+  --ds-line-height-body: TODO; /* Line height of normal text. Default theme: var(--ds-line-height-normal) */
+  --ds-line-height-heading: TODO; /* Line height of headings. Default theme: var(--ds-line-height-tight) */
+
+  /* ---------- Shape and size ---------- */
+  --ds-radius-small: TODO; /* Tags, checkboxes. Default theme: var(--ds-radius-050) */
+  --ds-radius-medium: TODO; /* Buttons, inputs. Default theme: var(--ds-radius-100) */
+  --ds-radius-large: TODO; /* Cards, modals. Default theme: var(--ds-radius-200) */
+  --ds-radius-full: TODO; /* Pills, avatars. Default theme: var(--ds-radius-pill) */
+  --ds-border-width: TODO; /* Normal border thickness. Default theme: var(--ds-border-width-100) */
+  --ds-border-width-selected: TODO; /* Border of a selected item. Default theme: var(--ds-border-width-200) */
+  --ds-border-width-focused: TODO; /* Border of a focused field. Default theme: var(--ds-border-width-200) */
+  --ds-focus-ring-width: TODO; /* Thickness of the keyboard focus ring. Default theme: var(--ds-border-width-200) */
+  --ds-focus-ring-offset: TODO; /* Gap between element and focus ring. Default theme: var(--ds-space-025) */
+  --ds-control-height: TODO; /* Height of buttons and inputs. Default theme: var(--ds-space-400) */
+  --ds-control-padding-x: TODO; /* Left/right padding inside buttons and inputs. Default theme: var(--ds-space-150) */
+  --ds-control-gap: TODO; /* Gap between icon and label inside a control. Default theme: var(--ds-space-100) */
+
+  /* ---------- Spacing ---------- */
+  --ds-gap-small: TODO; /* Tight gap (between related items). Default theme: var(--ds-space-100) */
+  --ds-gap-medium: TODO; /* Normal gap. Default theme: var(--ds-space-200) */
+  --ds-gap-large: TODO; /* Big gap (between sections). Default theme: var(--ds-space-300) */
+  --ds-card-padding: TODO; /* Padding inside cards. Default theme: var(--ds-space-200) */
+  --ds-page-padding: TODO; /* Padding around page content. Default theme: var(--ds-space-300) */
+}
