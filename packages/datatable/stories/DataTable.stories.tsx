@@ -69,6 +69,18 @@ const meta = {
   title: "Components/Panel/DataTable",
   component: PrxDataTable.Root,
   tags: ["autodocs"],
+  // 1. Remove Storybook's default padding around the canvas
+  parameters: {
+    layout: 'fullscreen',
+  },
+  // 2. Wrap the table in a full-viewport container with padding/flex behavior if needed
+  decorators: [
+    (Story:any) => (
+      <div style={{ height: '100vh', width: '100vw', display: 'flex', flexDirection: 'column', padding: '16px', boxSizing: 'border-box' }}>
+        <Story />
+      </div>
+    ),
+  ],
   args: {
     data: products,
     children: (
