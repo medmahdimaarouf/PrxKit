@@ -1,0 +1,124 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as CheckboxStories from '../stories/PrxCheckbox.stories';
+
+<Meta of={CheckboxStories} />
+
+# PrxCheckbox
+
+A checkbox for choosing any number of options, switching a setting on or off, or selecting rows
+in a list. It is a real `<input type="checkbox">` with a themed box on top, so forms, validation,
+form reset and keyboard behavior work as they do natively.
+
+```tsx
+import { PrxCheckbox } from '@prxkit/checkbox';
+
+<PrxCheckbox
+  label="Email me when a run fails"
+  checked={checked}
+  onCheckedChange={setChecked}
+/>
+```
+
+## Playground
+
+<Canvas of={CheckboxStories.Playground} />
+
+<Controls of={CheckboxStories.Playground} />
+
+## Anatomy
+
+| Part | Class | Notes |
+| --- | --- | --- |
+| Root | `.prx-checkbox` | Receives `className` and `style`. Carries `data-size`, `data-disabled`, `data-invalid`, `data-readonly`. |
+| Control | `.prx-checkbox-control` | Wraps the input and the box. |
+| Input | `.prx-checkbox-input` | The real checkbox. Receives all other props and the `ref`. |
+| Box | `.prx-checkbox-box` | Visual box with the check and minus icons (`.prx-checkbox-icon`). |
+| Label | `.prx-checkbox-label` | Associated with the input through `htmlFor`. |
+| Description | `.prx-checkbox-description` | Linked with `aria-describedby`. |
+
+Visual state comes from the input itself (`:checked`, `:indeterminate`, `:disabled`,
+`:focus-visible`), so it stays correct for uncontrolled usage and after a form reset.
+
+## Controlled and uncontrolled
+
+Pass `checked` with `onCheckedChange` to control it, or `defaultChecked` to let the checkbox keep
+its own state. `onCheckedChange(checked, event)` receives the new state; the native `onChange` is
+still available and runs first.
+
+<Canvas of={CheckboxStories.Unchecked} />
+<Canvas of={CheckboxStories.Checked} />
+<Canvas of={CheckboxStories.Uncontrolled} />
+
+## Indeterminate
+
+`indeterminate` shows a mixed state and is exposed as `aria-checked="mixed"`. It is a display
+state: clicking the box toggles `checked`, so update `indeterminate` yourself, as in the select-all
+pattern below.
+
+<Canvas of={CheckboxStories.Indeterminate} />
+<Canvas of={CheckboxStories.SelectAll} />
+
+## Disabled, read-only and invalid
+
+- **Disabled**: not focusable, not interactive, and left out of the submitted form.
+- **Read-only**: shows a value the person cannot change. It stays focusable and is submitted.
+  Native checkboxes have no `readOnly`, so the toggle is blocked and `aria-readonly` is set.
+- **Invalid**: sets `aria-invalid` and the error color. Explain the problem in `description`.
+
+<Canvas of={CheckboxStories.Disabled} />
+<Canvas of={CheckboxStories.ReadOnly} />
+<Canvas of={CheckboxStories.Invalid} />
+
+## Label and description
+
+Use `label` for the name and `description` for supporting text. Without a visible label, provide
+`aria-label` or `aria-labelledby`. Long labels wrap and the box stays aligned with the first line.
+
+<Canvas of={CheckboxStories.WithDescription} />
+<Canvas of={CheckboxStories.WithoutVisibleLabel} />
+<Canvas of={CheckboxStories.LongLabel} />
+
+## Sizes
+
+`size` accepts `sm`, `md` (default) and `lg`.
+
+<Canvas of={CheckboxStories.Sizes} />
+
+## In a form
+
+Give checkboxes a `name` and `value`. Checked boxes are submitted, `required` blocks submission,
+disabled boxes are left out, and Reset restores the initial state.
+
+<Canvas of={CheckboxStories.InForm} />
+
+## All states
+
+<Canvas of={CheckboxStories.AllStates} />
+
+## Accessibility
+
+- A real checkbox input: Space toggles it, Tab moves focus, and the label is clickable.
+- The label is associated through `htmlFor`; the description through `aria-describedby`.
+- `indeterminate` is exposed as the mixed state; `invalid` as `aria-invalid`; `readOnly` as `aria-readonly`.
+- The focus ring uses `:focus-visible`, so it shows for keyboard users.
+- The unchecked border meets 3:1 contrast against the surface in both themes.
+- `prefers-reduced-motion` removes the transitions, and `forced-colors` uses system colors.
+
+## Theming
+
+Light and dark come from the **Theme** toolbar item. See [Theming](?path=/docs/components-checkbox-theming--docs).
+
+<Canvas of={CheckboxStories.LightTheme} />
+<Canvas of={CheckboxStories.DarkTheme} />
+
+## Interaction tests
+
+These stories run in the Interactions panel and with the Storybook test runner:
+
+- `TogglesOnClick`
+- `TogglesOnLabelClick`
+- `TogglesWithSpaceKey`
+- `IgnoresInputWhenDisabled`
+- `IgnoresInputWhenReadOnly`
+- `ExposesMixedState`
+- `LinksDescriptionAndInvalidState`

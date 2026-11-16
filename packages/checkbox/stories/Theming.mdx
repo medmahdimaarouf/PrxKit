@@ -1,0 +1,79 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Components/Checkbox/Theming" />
+
+# Theming
+
+PrxCheckbox has no hard-coded colors. Every visual value is a component variable
+(`--prx-checkbox-*`) that resolves to a global design token (`--prx-*`) with a literal fallback:
+
+```scss
+.prx-checkbox {
+  --prx-checkbox-bg: var(--prx-color-surface, #ffffff);
+  --prx-checkbox-border: var(--prx-color-border-strong, #8a94a3);
+  --prx-checkbox-checked-bg: var(--prx-color-primary, #2f5bea);
+  --prx-checkbox-checked-fg: var(--prx-color-primary-contrast, #ffffff);
+  --prx-checkbox-invalid: var(--prx-color-danger, #c2362b);
+  --prx-checkbox-focus-ring: var(--prx-color-focus-ring, #2f5bea);
+}
+```
+
+The token names on the right are placeholders. Point them at the names in your token file in
+`prx-checkbox.style.scss`; the component and its stories need no other change.
+
+## Component variables
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `--prx-checkbox-bg` | `--prx-color-surface` | Box background when unchecked |
+| `--prx-checkbox-border` | `--prx-color-border-strong` | Unchecked border. Keep it at 3:1 contrast or better against the surface. |
+| `--prx-checkbox-border-hover` | `--prx-color-text-muted` | Unchecked border on hover |
+| `--prx-checkbox-checked-bg` | `--prx-color-primary` | Fill when checked or indeterminate |
+| `--prx-checkbox-checked-fg` | `--prx-color-primary-contrast` | Check and minus icon color |
+| `--prx-checkbox-invalid` | `--prx-color-danger` | Border, fill and required asterisk when invalid |
+| `--prx-checkbox-focus-ring` | `--prx-color-focus-ring` | Keyboard focus ring |
+| `--prx-checkbox-label-fg` | `--prx-color-text` | Label color |
+| `--prx-checkbox-description-fg` | `--prx-color-text-muted` | Description color |
+| `--prx-checkbox-radius` | `--prx-radius-sm` | Box corner radius |
+| `--prx-checkbox-size` | `1.25rem` (set per `size`) | Box size. Label line height follows it. |
+| `--prx-checkbox-font-size` | `0.9375rem` (set per `size`) | Label font size |
+| `--prx-checkbox-gap` | `--prx-space-2` | Space between box and label |
+| `--prx-checkbox-duration` | `140ms` | Transition duration |
+
+Override per instance through `style` or `className`:
+
+```tsx
+<PrxCheckbox label="Compact" style={{ '--prx-checkbox-radius': '9999px' }} />
+```
+
+## Light and dark
+
+Nothing in the component is theme-aware. Redefine your tokens under a root attribute, for example
+`<html data-theme="dark">`, and the checkbox follows. Dark mode needs a lighter
+`--prx-color-border-strong` and `--prx-color-primary`, and a dark `--prx-color-primary-contrast`
+so the check mark stays readable.
+
+In Storybook, the **Theme** toolbar item switches themes. In the canvas the theme is set on `<html>`;
+on the docs page it is scoped to each story, so `LightTheme` and `DarkTheme` can sit side by side.
+The stories ship stand-in tokens in `stories/storybook-theme.css`; swap that import for your real
+token stylesheet when it is ready.
+
+### Wiring the toolbar
+
+Add to `.storybook/preview.ts`:
+
+```ts
+import {
+  prxThemeGlobalTypes,
+  prxThemeInitialGlobals,
+  withPrxTheme,
+} from '../packages/checkbox/stories/decorators';
+
+export const globalTypes = { ...prxThemeGlobalTypes };
+export const initialGlobals = { ...prxThemeInitialGlobals };
+export const decorators = [withPrxTheme];
+```
+
+The stories apply `withPrxTheme` themselves. If you register it globally as above, remove
+`decorators: [withPrxTheme]` from the story meta so the stage is not wrapped twice. The decorator is
+identical to the drawer's, so move it to a shared Storybook folder if you prefer one copy.

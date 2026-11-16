@@ -3,7 +3,7 @@ import './sidenav.style.scss'
 import { IconChevronDown, IconChevronRight } from '@tabler/icons-react'
 import { SideNavContext, useSideNav } from './SideNav.context'
 
-interface MenuItem {
+export interface MenuItem {
   id: string
   label?: string
   icon?: React.ReactNode
@@ -11,13 +11,13 @@ interface MenuItem {
   items?: MenuItem[]
 }
 
-interface SideNavHeaderProps extends React.HTMLAttributes<HTMLDivElement> {
+export interface SideNavHeaderProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 export const SideNavHeader = (props: SideNavHeaderProps) => {
   return <div className="prx-sidebar-header">{props.children}</div>
 }
 
-interface SideNavrProps extends React.HTMLAttributes<HTMLDivElement> {
+export interface SideNavrProps extends React.HTMLAttributes<HTMLDivElement> {
   collapsed?: boolean
   activeItem?: string | null
   onActiveChange: (id: string | null) => void
@@ -59,7 +59,7 @@ export const SideNavLayout = (props: SideNavrProps) => {
   )
 }
 
-interface SideNavFooterProps extends React.HTMLAttributes<HTMLDivElement> {
+export interface SideNavFooterProps extends React.HTMLAttributes<HTMLDivElement> {
   children?: React.ReactNode
 }
 export const SideNavFooter = (props: SideNavFooterProps) => {
@@ -86,7 +86,7 @@ export const SideNavMenu = (props: React.HTMLAttributes<HTMLUListElement>) => {
   )
 }
 
-interface SideNavMenuGroupProps extends React.HTMLAttributes<HTMLDivElement> {
+export interface SideNavMenuGroupProps extends React.HTMLAttributes<HTMLDivElement> {
   id: string
   label?: string
   items?: MenuItem[]
@@ -119,7 +119,7 @@ export const SideNavMenuGroup = (props: SideNavMenuGroupProps) => {
     </section>
   )
 }
-interface SideNavMenuItemProps {
+export interface SideNavMenuItemProps {
   id: string
   label?: string
   icon?: React.ReactNode
