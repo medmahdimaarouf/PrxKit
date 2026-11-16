@@ -1,0 +1,187 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as DialogStories from '../stories/PrxDialog.stories';
+
+<Meta of={DialogStories} />
+
+# PrxDialog
+
+A window layered over the page for focused tasks: editing settings, confirming an action,
+reading something that needs attention. By default it is modal: it traps focus, locks page scroll
+and hides the page behind it from assistive technology.
+
+## Anatomy
+
+```tsx
+import { PrxDialog } from '@prxkit/dialog';
+
+<PrxDialog.Root open={isOpen} onOpenChange={setIsOpen}>
+  <PrxDialog.Trigger>
+    <Button>Open settings</Button>
+  </PrxDialog.Trigger>
+
+  <PrxDialog.Portal>
+    <PrxDialog.Content>
+      <PrxDialog.Header>
+        <PrxDialog.Title>Profile settings</PrxDialog.Title>
+        <PrxDialog.Close />
+      </PrxDialog.Header>
+
+      <PrxDialog.Body>
+        <form id="profile-form">…</form>
+      </PrxDialog.Body>
+
+      <PrxDialog.Footer>
+        <PrxDialog.Close><Button>Cancel</Button></PrxDialog.Close>
+        <Button type="submit" form="profile-form">Save</Button>
+      </PrxDialog.Footer>
+    </PrxDialog.Content>
+    <PrxDialog.Backdrop />
+  </PrxDialog.Portal>
+</PrxDialog.Root>
+```
+
+| Part | Class | Notes |
+| --- | --- | --- |
+| `Root` | none | Holds the options and state. Renders no element. |
+| `Trigger` | none | Pass one element (your Button) and it receives the click handler and ARIA attributes. |
+| `Portal` | `.prx-dialog` | The viewport-sized layer. Mounts on `body` or in place (`appendTo`). |
+| `Backdrop` | `.prx-dialog-backdrop` | The mask. Optional. |
+| `Content` | `.prx-dialog-content` | `role="dialog"`. The scroll container in `inside` mode. |
+| `Header` | `.prx-dialog-header` | The drag handle when `draggable`. Labels the dialog if there is no `Title`. |
+| `Title` | `.prx-dialog-title` | An `h2` that names the dialog (`aria-labelledby`). |
+| `Description` | `.prx-dialog-description` | Describes the dialog (`aria-describedby`). |
+| `Body` | `.prx-dialog-body` | Padded main area. A `form` can also sit directly in `Content`. |
+| `Footer` | `.prx-dialog-footer` | Actions. Any element can close the dialog. |
+| `Close` | `.prx-dialog-close` | Closes the dialog. Renders an icon button, or wraps the element you pass. |
+
+`Trigger` and `Close` pass their behavior to a single child element instead of rendering another
+button, so there are never nested buttons. The child must forward its props to a DOM node.
+
+## Playground
+
+Starts closed. Every option below is live.
+
+<Canvas of={DialogStories.Playground} />
+
+<Controls of={DialogStories.Playground} />
+
+## Opening and closing
+
+`open` is optional. Provide it with `onOpenChange` to control the dialog, or omit it and the dialog
+manages its own state, so the trigger just works.
+
+- `onOpenChange(open)` fires whenever the dialog asks to open or close.
+- `onOpen()` fires when the dialog opens.
+- `onDismiss(reason)` fires when it is dismissed. The reason is `'outside'` (backdrop click),
+  `'escape'`, or `'close'` (a `Close`, the trigger, or `close()` from the hook).
+
+In controlled mode, `onDismiss` is a request: set `open` to `false` in `onOpenChange`.
+
+<Canvas of={DialogStories.Default} />
+<Canvas of={DialogStories.Uncontrolled} />
+
+### Closing from your own code
+
+```tsx
+function SaveButton() {
+  const { close } = usePrxDialog();
+  return <button onClick={() => save().then(close)}>Save</button>;
+}
+```
+
+## Modal and non-modal
+
+With `modal` (the default) the dialog traps focus, locks page scroll, and marks everything behind it
+`inert` and `aria-hidden`. With `modal={false}` none of that happens: the page stays interactive, focus
+is free, and Escape only closes the dialog while focus is inside it.
+
+<Canvas of={DialogStories.NonModal} />
+
+## Dismissal
+
+`dismissable` controls backdrop clicks, and applies to modal dialogs. On a non-modal dialog the
+backdrop is purely visual and lets clicks through. `closeOnEscape` controls the Escape key. Turn both off when
+the person must acknowledge something, and give them a clear button.
+
+<Canvas of={DialogStories.NotDismissable} />
+<Canvas of={DialogStories.StrictAcknowledgment} />
+
+## Position and full screen
+
+`position` accepts `center` (default), `left`, `right`, `top`, `bottom`, `topleft`, `topright`,
+`bottomleft` and `bottomright`. `fullScreen` covers the viewport and ignores `position`.
+
+<Canvas of={DialogStories.PositionCenter} />
+<Canvas of={DialogStories.PositionLeft} />
+<Canvas of={DialogStories.PositionRight} />
+<Canvas of={DialogStories.PositionTop} />
+<Canvas of={DialogStories.PositionBottom} />
+<Canvas of={DialogStories.PositionTopLeft} />
+<Canvas of={DialogStories.PositionTopRight} />
+<Canvas of={DialogStories.PositionBottomLeft} />
+<Canvas of={DialogStories.PositionBottomRight} />
+<Canvas of={DialogStories.FullScreen} />
+
+## Draggable
+
+With `draggable`, the header moves the dialog. Buttons inside the header still work. The dialog stays
+inside the viewport, and returns to its original position each time it opens.
+
+The header becomes focusable: arrow keys move the dialog by 16px, Shift+arrow by 64px.
+
+<Canvas of={DialogStories.Draggable} />
+<Canvas of={DialogStories.DraggableNonModal} />
+
+## Scrolling
+
+`scrollBehavior="inside"` (default) caps the dialog's height and scrolls its content, with header and
+footer staying visible. `"outside"` lets the dialog keep its full height and scrolls the whole layer.
+
+<Canvas of={DialogStories.ScrollInside} />
+<Canvas of={DialogStories.ScrollOutside} />
+
+While a modal dialog is open the page behind cannot scroll, and the scrollbar width is compensated so
+the layout does not jump.
+
+<Canvas of={DialogStories.BodyScrollLocked} />
+
+## Mounting and stacking
+
+`appendTo="body"` (default) renders in a portal on `document.body`, so parents with `overflow`,
+`transform` or their own stacking context cannot clip it. `appendTo="self"` renders in place.
+
+<Canvas of={DialogStories.AppendToSelf} />
+
+`baseZIndex` (default `1000`) sets where the dialog and its backdrop sit. A dialog opened while another is
+open is placed above it automatically, so nested flows need no z-index bookkeeping.
+
+<Canvas of={DialogStories.BaseZIndex} />
+<Canvas of={DialogStories.Stacked} />
+
+## Accessibility
+
+- `role="dialog"` with `aria-labelledby` pointing at `Title` (or `Header`) and `aria-describedby` at
+  `Description`. Pass `role="alertdialog"` to `Content` for urgent confirmations.
+- Modal: `aria-modal="true"`, Tab and Shift+Tab stay inside, and the rest of the page is `inert`.
+- Focus moves into the dialog on open: an element with `data-prx-autofocus` (or `autofocus`), else the
+  first focusable element, else the dialog itself. It returns to the previously focused element on close.
+- Escape closes only the top-most dialog.
+- Give icon-only buttons an `aria-label`. The default `Close` is labelled "Close".
+- `prefers-reduced-motion` removes the animation.
+
+## Theming
+
+Light and dark are available from the **Theme** toolbar item. See [Theming](?path=/docs/components-dialog-theming--docs).
+
+<Canvas of={DialogStories.LightTheme} />
+<Canvas of={DialogStories.DarkTheme} />
+
+## Interaction tests
+
+These stories run in the Interactions panel and with the Storybook test runner:
+
+- `OpensFromTrigger`, `ClosesWithCloseButton`, `ClosesOnEscape`, `ClosesOnBackdropClick`
+- `IgnoresBackdropWhenNotDismissable`, `IgnoresEscapeWhenDisabled`
+- `MovesFocusInAndRestoresIt`, `TrapsFocusWhenModal`
+- `HidesBackgroundWhenModal`, `KeepsBackgroundInteractiveWhenNonModal`
+- `MovesWithArrowKeysWhenDraggable`

@@ -1,0 +1,33 @@
+export {
+  PrxDialog,
+  PrxDialogRoot,
+  PrxDialogTrigger,
+  PrxDialogPortal,
+  PrxDialogBackdrop,
+  PrxDialogContent,
+  PrxDialogHeader,
+  PrxDialogTitle,
+  PrxDialogDescription,
+  PrxDialogBody,
+  PrxDialogFooter,
+  PrxDialogClose,
+  usePrxDialog,
+} from './PrxDialog';
+
+export type {
+  PrxDialogPosition,
+  PrxDialogScrollBehavior,
+  PrxDialogAppendTo,
+  PrxDialogDismissReason,
+  PrxDialogRootProps,
+  PrxDialogTriggerProps,
+  PrxDialogPortalProps,
+  PrxDialogBackdropProps,
+  PrxDialogContentProps,
+  PrxDialogHeaderProps,
+  PrxDialogTitleProps,
+  PrxDialogDescriptionProps,
+  PrxDialogBodyProps,
+  PrxDialogFooterProps,
+  PrxDialogCloseProps,
+} from './PrxDialog';
