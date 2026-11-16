@@ -1,0 +1,147 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as DrawerStories from '../stories/PrxDrawer.stories';
+
+<Meta of={DrawerStories} />
+
+# PrxDrawer
+
+A panel that slides in from an edge of the viewport (or covers it entirely) to hold secondary
+content: filters, details, forms, quick actions.
+
+## Anatomy
+
+```tsx
+import { PrxDrawer } from '@prxkit/drawer';
+
+<PrxDrawer.Root open={open} onDismiss={() => setOpen(false)}>
+  <PrxDrawer.Popup>
+    <PrxDrawer.Header>Job details</PrxDrawer.Header>
+    <PrxDrawer.Content>…</PrxDrawer.Content>
+    <PrxDrawer.Footer>
+      <button onClick={() => setOpen(false)}>Close</button>
+    </PrxDrawer.Footer>
+  </PrxDrawer.Popup>
+  <PrxDrawer.Overlay />
+</PrxDrawer.Root>
+```
+
+| Part | Class | Notes |
+| --- | --- | --- |
+| `PrxDrawer.Root` | `.prx-drawer` | Holds the options. Renders into a portal on `document.body`. |
+| `PrxDrawer.Popup` | `.prx-drawer-popup` | The panel. `role="dialog"`, receives focus when opened. |
+| `PrxDrawer.Header` | `.prx-drawer-header` | Labels the dialog (`aria-labelledby`). |
+| `PrxDrawer.Content` | `.prx-drawer-content` | The only part that scrolls. |
+| `PrxDrawer.Footer` | `.prx-drawer-footer` | Put any buttons here. |
+| `PrxDrawer.Overlay` | `.prx-drawer-overlay` | Optional. Leave it out and the page stays interactive. |
+
+## Playground
+
+Starts closed. Open it with the button or the `open` control; every option below is live.
+
+<Canvas of={DrawerStories.Playground} />
+
+<Controls of={DrawerStories.Playground} />
+
+## Controlled by design
+
+`open` is controlled. The drawer never closes itself: when the overlay is clicked, Escape is
+pressed, or `dismiss()` is called, it calls `onDismiss(reason)` and you set `open` to `false`.
+
+- `onDismiss` fires for `'overlay'`, `'escape'` and `'programmatic'` dismisses.
+- `onOpen` fires when `open` becomes `true`.
+- Setting `open` to `false` yourself does not call `onDismiss`.
+
+## Positions
+
+`position` accepts `right` (default), `left`, `top`, `bottom` and `full`.
+
+<Canvas of={DrawerStories.Right} />
+<Canvas of={DrawerStories.Left} />
+<Canvas of={DrawerStories.Top} />
+<Canvas of={DrawerStories.Bottom} />
+<Canvas of={DrawerStories.Full} />
+
+## Closing from the footer
+
+Any element can close the drawer. Either set your own state, or call `dismiss()` from the
+`usePrxDrawer()` hook inside the drawer:
+
+```tsx
+function CancelButton() {
+  const { dismiss } = usePrxDrawer();
+  return <button onClick={dismiss}>Cancel</button>;
+}
+```
+
+`dismiss()` calls `onDismiss('programmatic')`, so a single handler covers every way of closing.
+
+<Canvas of={DrawerStories.FooterActions} />
+
+## Without an overlay
+
+Omit `<PrxDrawer.Overlay />` and the drawer becomes non-modal: the page behind it keeps receiving
+clicks, focus is not trapped, and `aria-modal` is not set. You will usually want `scrollable={false}`
+too.
+
+<Canvas of={DrawerStories.WithoutOverlay} />
+
+## Not dismissable
+
+With `dismissable={false}`, overlay clicks and Escape are ignored. Provide an explicit way out
+in the header or footer.
+
+<Canvas of={DrawerStories.NotDismissable} />
+
+## Scrolling
+
+Header and footer stay fixed; `PrxDrawer.Content` scrolls on its own.
+
+<Canvas of={DrawerStories.ScrollableContent} />
+
+### Body scroll
+
+`scrollable` controls whether the **body** is locked while the drawer is open. When it is `true`
+(the default) the page behind cannot scroll, and the scrollbar width is compensated so the layout does
+not jump.
+
+<Canvas of={DrawerStories.BodyScrollLocked} />
+<Canvas of={DrawerStories.BodyScrollUnlocked} />
+
+## Stacking
+
+`baseZIndex` (default `1000`) sets where the drawer sits. With `autoZIndex` (default `true`), a
+drawer opened while another is open is placed above it, so nested flows work without any
+z-index bookkeeping. Escape and overlay clicks only affect the top-most drawer.
+
+<Canvas of={DrawerStories.Stacked} />
+<Canvas of={DrawerStories.BaseZIndex} />
+
+## Accessibility
+
+- `role="dialog"` on the popup, labelled by `PrxDrawer.Header`.
+- With an overlay: `aria-modal="true"`, Tab and Shift+Tab are trapped inside the popup, and
+  Escape closes the drawer (when `dismissable`).
+- Without an overlay: Escape only closes the drawer while focus is inside it.
+- Focus moves to the popup on open and returns to the previously focused element on close.
+- `prefers-reduced-motion` removes the slide and fade animations.
+- Give icon-only buttons an `aria-label`, as the stories do for the close button.
+
+<Canvas of={DrawerStories.AccessibilityContract} />
+
+## Theming
+
+Light and dark are available from the **Theme** toolbar item. See [Theming](?path=/docs/components-drawer-theming--docs).
+
+<Canvas of={DrawerStories.LightTheme} />
+<Canvas of={DrawerStories.DarkTheme} />
+
+## Interaction tests
+
+These stories run in the Interactions panel and with the Storybook test runner:
+
+- `OpensFromTrigger`
+- `DismissesOnOverlayClick`
+- `DismissesOnEscape`
+- `DismissesFromFooterButton`
+- `IgnoresOverlayAndEscapeWhenNotDismissable`
+- `AccessibilityContract`

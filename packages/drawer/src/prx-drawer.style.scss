@@ -1,0 +1,235 @@
+$slide-offsets: (
+  left: translateX(-100%),
+  right: translateX(100%),
+  top: translateY(-100%),
+  bottom: translateY(100%),
+);
+
+@keyframes prx-drawer-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes prx-drawer-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@each $name, $offset in $slide-offsets {
+  @keyframes prx-drawer-#{$name}-in {
+    from {
+      transform: $offset;
+    }
+    to {
+      transform: none;
+    }
+  }
+
+  @keyframes prx-drawer-#{$name}-out {
+    from {
+      transform: none;
+    }
+    to {
+      transform: $offset;
+    }
+  }
+}
+
+@keyframes prx-drawer-full-in {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes prx-drawer-full-out {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+
+// ---- root -------------------------------------------------------------------
+// The root is a full-viewport, click-through layer. Without an overlay the rest
+// of the page stays interactive; only the popup (and overlay) receive events.
+
+.prx-drawer {
+  --prx-drawer-bg: var(--prx-color-surface, #ffffff);
+  --prx-drawer-fg: var(--prx-color-text, #14181f);
+  --prx-drawer-border: var(--prx-color-border, #dde1e7);
+  --prx-drawer-overlay-bg: var(--prx-color-overlay, rgb(12 16 24 / 0.45));
+  --prx-drawer-shadow: var(--prx-shadow-overlay, 0 18px 48px rgb(12 16 24 / 0.24));
+  --prx-drawer-radius: var(--prx-radius-sm);
+
+  --prx-drawer-size: 26rem; // width for left / right
+  --prx-drawer-size-block: min(22rem, 70dvh); // height for top / bottom
+  --prx-drawer-padding-x: var(--prx-space-5, 1.25rem);
+  --prx-drawer-padding-y: var(--prx-space-4, 1rem);
+  --prx-drawer-gap: var(--prx-space-2, 0.5rem);
+
+  --prx-drawer-duration: 260ms;
+  --prx-drawer-easing: cubic-bezier(0.22, 1, 0.36, 1);
+
+  position: fixed;
+  inset: 0;
+  z-index: var(--prx-drawer-z, 1000);
+  pointer-events: none;
+  color: var(--prx-drawer-fg);
+  font-family: var(--prx-font-family, inherit);
+}
+
+// ---- overlay ----------------------------------------------------------------
+
+.prx-drawer-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: auto;
+  background: var(--prx-drawer-overlay-bg);
+  animation: prx-drawer-fade-in var(--prx-drawer-duration) ease both;
+
+  &[data-state='closed'] {
+    animation-name: prx-drawer-fade-out;
+    pointer-events: none;
+  }
+
+  &[data-dismissable='true'] {
+    cursor: pointer;
+  }
+}
+
+// ---- popup ------------------------------------------------------------------
+
+.prx-drawer-popup {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  max-width: 100%;
+  max-height: 100%;
+  overflow: hidden;
+  pointer-events: auto;
+  overscroll-behavior: contain;
+  background: var(--prx-drawer-bg);
+  color: var(--prx-drawer-fg);
+  box-shadow: var(--prx-drawer-shadow);
+  outline: none; // focus lands here programmatically; interactive children keep their own rings
+
+  &[data-position='left'],
+  &[data-position='right'] {
+    top: 0;
+    bottom: 0;
+    width: var(--prx-drawer-size);
+  }
+
+  &[data-position='left'] {
+    left: 0;
+    border-inline-end: 1px solid var(--prx-drawer-border);
+    border-radius: 0 var(--prx-drawer-radius) var(--prx-drawer-radius) 0;
+  }
+
+  &[data-position='right'] {
+    right: 0;
+    border-inline-start: 1px solid var(--prx-drawer-border);
+    border-radius: var(--prx-drawer-radius) 0 0 var(--prx-drawer-radius);
+  }
+
+  &[data-position='top'],
+  &[data-position='bottom'] {
+    left: 0;
+    right: 0;
+    height: var(--prx-drawer-size-block);
+  }
+
+  &[data-position='top'] {
+    top: 0;
+    border-block-end: 1px solid var(--prx-drawer-border);
+    border-radius: 0 0 var(--prx-drawer-radius) var(--prx-drawer-radius);
+  }
+
+  &[data-position='bottom'] {
+    bottom: 0;
+    border-block-start: 1px solid var(--prx-drawer-border);
+    border-radius: var(--prx-drawer-radius) var(--prx-drawer-radius) 0 0;
+  }
+
+  &[data-position='full'] {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+@each $position in (left, right, top, bottom, full) {
+  .prx-drawer-popup[data-position='#{$position}'] {
+    animation: prx-drawer-#{$position}-in var(--prx-drawer-duration) var(--prx-drawer-easing) both;
+
+    &[data-state='closed'] {
+      animation-name: prx-drawer-#{$position}-out;
+      animation-timing-function: ease-in;
+    }
+  }
+}
+
+// ---- sections ---------------------------------------------------------------
+
+.prx-drawer-header {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--prx-drawer-gap);
+  padding: var(--prx-drawer-padding-y) var(--prx-drawer-padding-x);
+  border-bottom: 1px solid var(--prx-drawer-border);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.prx-drawer-content {
+  flex: 1 1 auto;
+  min-height: 0; // lets the flex child shrink so it can scroll
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--prx-drawer-padding-y) var(--prx-drawer-padding-x);
+}
+
+.prx-drawer-footer {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--prx-drawer-gap);
+  padding: var(--prx-drawer-padding-y) var(--prx-drawer-padding-x);
+  border-top: 1px solid var(--prx-drawer-border);
+}
+
+// ---- motion preferences -----------------------------------------------------
+// A near-zero duration (rather than `none`) keeps `animationend` firing so the
+// drawer still unmounts immediately after closing.
+
+@media (prefers-reduced-motion: reduce) {
+  .prx-drawer {
+    --prx-drawer-duration: 0.01ms;
+  }
+}

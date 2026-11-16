@@ -1,0 +1,74 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Components/Drawer/Theming" />
+
+# Theming
+
+PrxDrawer has no hard-coded colors. Every visual value is a component variable
+(`--prx-drawer-*`) that resolves to a global design token (`--prx-*`) with a literal fallback:
+
+```scss
+.prx-drawer {
+  --prx-drawer-bg: var(--prx-color-surface, #ffffff);
+  --prx-drawer-fg: var(--prx-color-text, #14181f);
+  --prx-drawer-border: var(--prx-color-border, #dde1e7);
+  --prx-drawer-overlay-bg: var(--prx-color-overlay, rgb(12 16 24 / 0.45));
+  --prx-drawer-shadow: var(--prx-shadow-overlay, 0 18px 48px rgb(12 16 24 / 0.24));
+  --prx-drawer-radius: var(--prx-radius-lg, 0.75rem);
+}
+```
+
+The token names on the right are placeholders. Point them at the names in your token file in
+`prx-drawer.style.scss`; the component and its stories need no other change.
+
+## Component variables
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `--prx-drawer-bg` | `--prx-color-surface` | Popup background |
+| `--prx-drawer-fg` | `--prx-color-text` | Popup text |
+| `--prx-drawer-border` | `--prx-color-border` | Popup edge and section dividers |
+| `--prx-drawer-overlay-bg` | `--prx-color-overlay` | Overlay color |
+| `--prx-drawer-shadow` | `--prx-shadow-overlay` | Popup shadow |
+| `--prx-drawer-radius` | `--prx-radius-lg` | Inner corner radius (edges against the viewport stay square) |
+| `--prx-drawer-size` | `26rem` | Width for `left` and `right` |
+| `--prx-drawer-size-block` | `min(22rem, 70dvh)` | Height for `top` and `bottom` |
+| `--prx-drawer-padding-x` / `-y` | `--prx-space-5` / `--prx-space-4` | Section padding |
+| `--prx-drawer-gap` | `--prx-space-2` | Gap between footer and header items |
+| `--prx-drawer-duration` | `260ms` | Animation duration |
+| `--prx-drawer-easing` | `cubic-bezier(0.22, 1, 0.36, 1)` | Enter easing |
+
+Override per instance through `style` or `className` on `PrxDrawer.Root`:
+
+```tsx
+<PrxDrawer.Root style={{ '--prx-drawer-size': '20rem' }} open={open}>
+```
+
+## Light and dark
+
+The drawer renders in a portal on `document.body`, so tokens must be defined on `:root` (or `body`),
+not on a wrapper element in your app. Switch themes by changing your root attribute, for example
+`<html data-theme="dark">`, and redefine the tokens under it. No component code is theme-aware.
+
+In Storybook, the **Theme** toolbar item sets `data-theme` on `<html>`. The stories ship
+stand-in light and dark tokens in `stories/storybook-theme.css`; swap that import for your real token
+stylesheet when it is ready.
+
+### Wiring the toolbar
+
+Add to `.storybook/preview.ts`:
+
+```ts
+import {
+  prxThemeGlobalTypes,
+  prxThemeInitialGlobals,
+  withPrxTheme,
+} from '../packages/drawer/stories/decorators';
+
+export const globalTypes = { ...prxThemeGlobalTypes };
+export const initialGlobals = { ...prxThemeInitialGlobals };
+export const decorators = [withPrxTheme];
+```
+
+The `LightTheme` and `DarkTheme` stories set the theme directly, so they render correctly in the docs
+page even before the toolbar is wired.
