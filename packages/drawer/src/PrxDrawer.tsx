@@ -168,10 +168,10 @@ function trapFocus(event: ReactKeyboardEvent<HTMLElement>, container: HTMLElemen
 
   if (event.shiftKey && (active === first || active === container)) {
     event.preventDefault();
-    last.focus();
+    last?.focus();
   } else if (!event.shiftKey && active === last) {
     event.preventDefault();
-    first.focus();
+    first?.focus();
   }
 }
 
