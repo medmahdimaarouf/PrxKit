@@ -1,0 +1,367 @@
+@use 'sass:map';
+
+// -----------------------------------------------------------------------------
+// PrxDialog
+//
+// Every visual value is a component variable (--prx-dialog-*) that resolves to a
+// global design token (--prx-*) with a literal fallback. Re-map the token names
+// on the right-hand side to match your token file, or override the component
+// variables per instance.
+// -----------------------------------------------------------------------------
+
+// Where each placement sits (as margins on a flex item) and where it animates in from.
+$placements: (
+  center: (
+    margin: auto,
+    x: 0,
+    y: 0,
+    scale: 0.96,
+  ),
+  left: (
+    margin: auto auto auto 0,
+    x: -2rem,
+    y: 0,
+    scale: 1,
+  ),
+  right: (
+    margin: auto 0 auto auto,
+    x: 2rem,
+    y: 0,
+    scale: 1,
+  ),
+  top: (
+    margin: 0 auto auto auto,
+    x: 0,
+    y: -2rem,
+    scale: 1,
+  ),
+  bottom: (
+    margin: auto auto 0 auto,
+    x: 0,
+    y: 2rem,
+    scale: 1,
+  ),
+  topleft: (
+    margin: 0 auto auto 0,
+    x: -2rem,
+    y: 0,
+    scale: 1,
+  ),
+  topright: (
+    margin: 0 0 auto auto,
+    x: 2rem,
+    y: 0,
+    scale: 1,
+  ),
+  bottomleft: (
+    margin: auto auto 0 0,
+    x: -2rem,
+    y: 0,
+    scale: 1,
+  ),
+  bottomright: (
+    margin: auto 0 0 auto,
+    x: 2rem,
+    y: 0,
+    scale: 1,
+  ),
+);
+
+@keyframes prx-dialog-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes prx-dialog-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes prx-dialog-in {
+  from {
+    opacity: 0;
+    transform: translate(var(--prx-dialog-enter-x, 0), var(--prx-dialog-enter-y, 0))
+      scale(var(--prx-dialog-enter-scale, 0.96));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes prx-dialog-out {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translate(var(--prx-dialog-enter-x, 0), var(--prx-dialog-enter-y, 0))
+      scale(var(--prx-dialog-enter-scale, 0.96));
+  }
+}
+
+// ---- layer (the viewport-sized portal element) ------------------------------
+// Modal: the layer catches every click, so nothing behind it can be reached.
+// Non-modal: the layer is click-through; only the content receives events.
+
+.prx-dialog {
+  --prx-dialog-bg: var(--prx-color-surface, #ffffff);
+  --prx-dialog-fg: var(--prx-color-text, #14181f);
+  --prx-dialog-fg-muted: var(--prx-color-text-muted, #5b6573);
+  --prx-dialog-border: var(--prx-color-border, #dde1e7);
+  --prx-dialog-backdrop-bg: var(--prx-color-overlay, rgb(12 16 24 / 0.45));
+  --prx-dialog-shadow: var(--prx-shadow-overlay, 0 18px 48px rgb(12 16 24 / 0.24));
+  --prx-dialog-radius: var(--prx-radius-lg, 0.75rem);
+  --prx-dialog-hover-bg: var(--prx-color-surface-sunken, #eef0f3);
+  --prx-dialog-focus-ring: var(--prx-color-focus-ring, #2f5bea);
+
+  --prx-dialog-width: 32rem;
+  --prx-dialog-viewport-gap: var(--prx-space-4, 1rem);
+  --prx-dialog-padding-x: var(--prx-space-5, 1.5rem);
+  --prx-dialog-padding-y: var(--prx-space-4, 1.25rem);
+  --prx-dialog-gap: var(--prx-space-2, 0.5rem);
+
+  --prx-dialog-duration: 220ms;
+  --prx-dialog-easing: cubic-bezier(0.22, 1, 0.36, 1);
+
+  position: fixed;
+  inset: 0;
+  z-index: var(--prx-dialog-z, 1000);
+  display: flex;
+  box-sizing: border-box;
+  padding: var(--prx-dialog-viewport-gap);
+  overflow: hidden;
+  color: var(--prx-dialog-fg);
+  font-family: var(--prx-font-family, inherit);
+  pointer-events: none;
+
+  &[data-modal='true'] {
+    pointer-events: auto;
+  }
+
+  &[data-scroll='outside'] {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  &[data-fullscreen] {
+    padding: 0;
+  }
+}
+
+// ---- backdrop ---------------------------------------------------------------
+// position: fixed keeps the mask in place when the layer scrolls (scrollBehavior="outside").
+
+.prx-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: var(--prx-dialog-backdrop-bg);
+  animation: prx-dialog-fade-in var(--prx-dialog-duration) ease both;
+
+  &[data-state='closed'] {
+    animation-name: prx-dialog-fade-out;
+  }
+
+  &[data-modal='false'] {
+    pointer-events: none; // purely visual; the page stays reachable
+  }
+
+  &[data-dismissable='true'] {
+    cursor: pointer;
+  }
+}
+
+// ---- content ----------------------------------------------------------------
+// The content is the scroll container in "inside" mode, so a <form> placed directly in
+// it scrolls too. Header and footer are sticky, so they stay visible while it scrolls.
+
+.prx-dialog-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: min(var(--prx-dialog-width), 100%);
+  max-height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--prx-dialog-bg);
+  color: var(--prx-dialog-fg);
+  border: 1px solid var(--prx-dialog-border);
+  border-radius: var(--prx-dialog-radius);
+  box-shadow: var(--prx-dialog-shadow);
+  outline: none; // focus lands here programmatically when nothing inside is focusable
+  pointer-events: auto;
+  translate: var(--prx-dialog-drag-x, 0px) var(--prx-dialog-drag-y, 0px); // drag offset; animations use `transform`
+  animation: prx-dialog-in var(--prx-dialog-duration) var(--prx-dialog-easing) both;
+
+  &[data-state='closed'] {
+    animation-name: prx-dialog-out;
+    animation-timing-function: ease-in;
+  }
+
+  &[data-fullscreen] {
+    --prx-dialog-enter-scale: 0.98;
+    --prx-dialog-enter-x: 0;
+    --prx-dialog-enter-y: 0;
+
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+@each $name, $placement in $placements {
+  .prx-dialog-content[data-position='#{$name}']:not([data-fullscreen]) {
+    margin: map.get($placement, margin);
+    --prx-dialog-enter-x: #{map.get($placement, x)};
+    --prx-dialog-enter-y: #{map.get($placement, y)};
+    --prx-dialog-enter-scale: #{map.get($placement, scale)};
+  }
+}
+
+// "outside": the layer scrolls instead of the content, so the dialog keeps its natural height.
+.prx-dialog[data-scroll='outside'] .prx-dialog-content {
+  flex: none;
+  max-height: none;
+  overflow: visible;
+
+  &[data-fullscreen] {
+    height: auto;
+    min-height: 100%;
+  }
+}
+
+// ---- sections ---------------------------------------------------------------
+
+.prx-dialog-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  flex: none;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--prx-dialog-gap);
+  padding: var(--prx-dialog-padding-y) var(--prx-dialog-padding-x);
+  background: var(--prx-dialog-bg);
+  border-bottom: 1px solid var(--prx-dialog-border);
+  border-radius: var(--prx-dialog-radius) var(--prx-dialog-radius) 0 0;
+
+  &[data-draggable] {
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+
+    &:focus-visible {
+      outline: 2px solid var(--prx-dialog-focus-ring);
+      outline-offset: -2px;
+    }
+  }
+
+  &[data-dragging] {
+    cursor: grabbing;
+  }
+}
+
+.prx-dialog-title {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.prx-dialog-description {
+  margin: 0.25rem 0 0;
+  color: var(--prx-dialog-fg-muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.prx-dialog-body {
+  flex: 1 1 auto;
+  padding: var(--prx-dialog-padding-y) var(--prx-dialog-padding-x);
+}
+
+.prx-dialog-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--prx-dialog-gap);
+  padding: var(--prx-dialog-padding-y) var(--prx-dialog-padding-x);
+  background: var(--prx-dialog-bg);
+  border-top: 1px solid var(--prx-dialog-border);
+  border-radius: 0 0 var(--prx-dialog-radius) var(--prx-dialog-radius);
+}
+
+// Sticky edges are only needed when the content itself scrolls.
+.prx-dialog[data-scroll='outside'] {
+  .prx-dialog-header,
+  .prx-dialog-footer {
+    position: static;
+  }
+}
+
+.prx-dialog-content[data-fullscreen] {
+  .prx-dialog-header,
+  .prx-dialog-footer {
+    border-radius: 0;
+  }
+}
+
+// ---- default close button ---------------------------------------------------
+
+.prx-dialog-close {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  margin: -0.25rem -0.5rem -0.25rem 0;
+  padding: 0;
+  color: var(--prx-dialog-fg-muted);
+  background: transparent;
+  border: 0;
+  border-radius: var(--prx-radius-md, 0.5rem);
+  cursor: pointer;
+
+  &:hover {
+    color: var(--prx-dialog-fg);
+    background: var(--prx-dialog-hover-bg);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--prx-dialog-focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+// ---- motion preferences -----------------------------------------------------
+// A near-zero duration (rather than `none`) keeps `animationend` firing, so the
+// dialog still unmounts right after closing.
+
+@media (prefers-reduced-motion: reduce) {
+  .prx-dialog {
+    --prx-dialog-duration: 0.01ms;
+  }
+}

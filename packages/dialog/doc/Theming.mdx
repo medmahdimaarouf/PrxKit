@@ -1,0 +1,78 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Components/Dialog/Theming" />
+
+# Theming
+
+PrxDialog has no hard-coded colors. Every visual value is a component variable
+(`--prx-dialog-*`) that resolves to a global design token (`--prx-*`) with a literal fallback:
+
+```scss
+.prx-dialog {
+  --prx-dialog-bg: var(--prx-color-surface, #ffffff);
+  --prx-dialog-fg: var(--prx-color-text, #14181f);
+  --prx-dialog-border: var(--prx-color-border, #dde1e7);
+  --prx-dialog-backdrop-bg: var(--prx-color-overlay, rgb(12 16 24 / 0.45));
+  --prx-dialog-shadow: var(--prx-shadow-overlay, 0 18px 48px rgb(12 16 24 / 0.24));
+  --prx-dialog-radius: var(--prx-radius-lg, 0.75rem);
+}
+```
+
+The token names on the right are placeholders. Point them at the names in your token file in
+`prx-dialog.style.scss`; the component and its stories need no other change.
+
+## Component variables
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `--prx-dialog-bg` | `--prx-color-surface` | Dialog and sticky header/footer background |
+| `--prx-dialog-fg` | `--prx-color-text` | Text color |
+| `--prx-dialog-fg-muted` | `--prx-color-text-muted` | Description and close icon |
+| `--prx-dialog-border` | `--prx-color-border` | Outline and section dividers |
+| `--prx-dialog-backdrop-bg` | `--prx-color-overlay` | Backdrop color |
+| `--prx-dialog-shadow` | `--prx-shadow-overlay` | Dialog shadow |
+| `--prx-dialog-radius` | `--prx-radius-lg` | Corner radius (not applied to full screen) |
+| `--prx-dialog-hover-bg` | `--prx-color-surface-sunken` | Close button hover |
+| `--prx-dialog-focus-ring` | `--prx-color-focus-ring` | Focus ring on the close button and drag handle |
+| `--prx-dialog-width` | `32rem` | Dialog width, capped at the viewport |
+| `--prx-dialog-viewport-gap` | `--prx-space-4` | Space between the dialog and the viewport edge |
+| `--prx-dialog-padding-x` / `-y` | `--prx-space-5` / `--prx-space-4` | Header, body and footer padding |
+| `--prx-dialog-gap` | `--prx-space-2` | Gap in the header and footer |
+| `--prx-dialog-duration` | `220ms` | Animation duration |
+| `--prx-dialog-easing` | `cubic-bezier(0.22, 1, 0.36, 1)` | Enter easing |
+
+Override per instance on `PrxDialog.Content` (or `Portal`):
+
+```tsx
+<PrxDialog.Content style={{ '--prx-dialog-width': '48rem' }}>
+```
+
+## Light and dark
+
+Nothing in the component is theme-aware. The dialog renders in a portal on `document.body`, so tokens must
+be defined on `:root` (or `body`), not on a wrapper in your app. Switch themes by changing your root
+attribute, for example `<html data-theme="dark">`, and redefine the tokens under it.
+
+In Storybook, the **Theme** toolbar item sets `data-theme` on `<html>`. The stories ship stand-in light
+and dark tokens in `stories/storybook-theme.css`; swap that import for your real token stylesheet when it is
+ready.
+
+### Wiring the toolbar
+
+Add to `.storybook/preview.ts`:
+
+```ts
+import {
+  prxThemeGlobalTypes,
+  prxThemeInitialGlobals,
+  withPrxTheme,
+} from '../packages/dialog/stories/decorators';
+
+export const globalTypes = { ...prxThemeGlobalTypes };
+export const initialGlobals = { ...prxThemeInitialGlobals };
+export const decorators = [withPrxTheme];
+```
+
+The `LightTheme` and `DarkTheme` stories set the theme directly, so they render correctly in the docs
+page even before the toolbar is wired. The decorator is identical to the drawer's; move it to a shared
+Storybook folder if you prefer one copy.
