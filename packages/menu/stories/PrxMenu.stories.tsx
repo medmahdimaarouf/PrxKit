@@ -267,7 +267,7 @@ const SIDES = ['top', 'right', 'bottom', 'left'];
 const ALIGNS = ['start', 'center', 'end'];
 
 const meta = {
-  title: 'Components/Menu/PrxMenu',
+  title: 'Overlay/Menu',
   component: PrxMenu.Root,
   decorators: [withPrxTheme],
   parameters: {
