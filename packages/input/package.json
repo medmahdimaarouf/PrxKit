@@ -1,7 +1,7 @@
 {
   "name": "@prxkit/input",
   "version": "0.1.0",
-  "description": "Button component of the Proxtractor UI kit.",
+  "description": "Input component of the Proxtractor UI kit.",
   "license": "UNLICENSED",
   "type": "module",
   "sideEffects": [

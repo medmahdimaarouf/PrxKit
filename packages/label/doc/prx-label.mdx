@@ -1,0 +1,102 @@
+
+# Label
+
+Labels identify form controls and communicate the purpose
+of an input to users.
+
+## Usage guidelines
+
+Use labels to describe form controls such as:
+
+- Text inputs
+- Password inputs
+- Select controls
+- Checkboxes
+- Radio buttons
+- Text areas
+
+Every form control should have an accessible label.
+
+## Anatomy
+
+A label consists of:
+
+1. Native HTML label element.
+2. Text content.
+3. Association with a form control through htmlFor.
+
+## Variants
+
+### Sizes
+
+| Size | Usage |
+|---|---|
+| Small | Compact forms and dense interfaces |
+| Medium | Default form interfaces |
+| Large | Prominent or spacious form layouts |
+
+### Unstyled
+
+Use unstyled when the consumer needs native label semantics
+without the UI Kit's visual appearance.
+
+## Examples
+
+### Standard form
+
+```tsx
+<PrxLabel htmlFor="email">Email address</PrxLabel>
+<input id="email" type="email" />
+```
+
+### Password field
+
+```tsx
+<PrxLabel htmlFor="password">Password</PrxLabel>
+<input id="password" type="password" />
+```
+
+### Custom size
+
+```tsx
+<PrxLabel htmlFor="company" size="lg">
+  Company name
+</PrxLabel>
+```
+
+### Custom CSS
+
+```css
+.custom-form .prx-label {
+  --prx-label-color: var(--prx-color-text-secondary);
+}
+```
+
+## Accessibility requirements
+
+- Always associate the label with its control.
+- Use matching htmlFor and id values.
+- Do not use placeholder text as a replacement for labels.
+- Avoid using labels as decorative text.
+- Use fieldset and legend when a group of controls needs a shared
+  accessible name.
+
+## Design tokens
+
+The component consumes global semantic tokens for:
+
+- Text color
+- Font family
+- Font size
+- Font weight
+- Line height
+
+Component-specific CSS variables can override these values.
+
+## Related components
+
+- Input
+- TextArea
+- Select
+- Checkbox
+- Radio
