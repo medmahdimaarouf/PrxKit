@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { PrxAvatar } from "../src";
 const meta = {
-  title: "Components/Misc/Avatar",
+  title: "Misc/Avatar",
   component: PrxAvatar,
   tags: ["autodocs"],
   args: {

@@ -4,7 +4,7 @@ import { PrxToast } from "../src/components/Toast";
 
 
 const meta = {
-  title: "Components/Messages/Toaster",
+  title: "Messages/Toaster",
   component: PrxToast,
   tags: ["autodocs"],
   args: {

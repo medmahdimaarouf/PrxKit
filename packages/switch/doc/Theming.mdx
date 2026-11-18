@@ -1,0 +1,88 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Components/Switch/Theming" />
+
+# Theming
+
+PrxSwitch has no hard-coded colors. Every visual value is a component variable
+(`--prx-switch-*`) that resolves to a global design token (`--prx-*`) with a literal fallback:
+
+```scss
+.prx-switch {
+  --prx-switch-track-bg: var(--prx-color-border-strong, #8a94a3);
+  --prx-switch-track-checked-bg: var(--prx-color-primary, #2f5bea);
+  --prx-switch-thumb-bg: var(--prx-color-surface, #ffffff);
+  --prx-switch-thumb-checked-bg: var(--prx-color-primary-contrast, #ffffff);
+  --prx-switch-invalid: var(--prx-color-danger, #c2362b);
+  --prx-switch-focus-ring: var(--prx-color-focus-ring, #2f5bea);
+}
+```
+
+The token names on the right are placeholders. Point them at the names in your token file in
+`prx-switch.style.scss`; the component and its stories need no other change.
+
+## Component variables
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `--prx-switch-width` | `2.5rem` (set per `size`) | Track width |
+| `--prx-switch-height` | `1.5rem` (set per `size`) | Track height |
+| `--prx-switch-inset` | `0.1875rem` (set per `size`) | Space between thumb and track edge |
+| `--prx-switch-thumb-size` | height minus twice the inset | Thumb diameter |
+| `--prx-switch-radius` | `9999px` | Track corner radius |
+| `--prx-switch-track-bg` | `--prx-color-border-strong` | Off track. Keep it at 3:1 contrast or better against the surface. |
+| `--prx-switch-track-bg-hover` | `--prx-color-text-muted` | Off track on hover |
+| `--prx-switch-track-checked-bg` | `--prx-color-primary` | On track |
+| `--prx-switch-thumb-bg` | `--prx-color-surface` | Thumb when off |
+| `--prx-switch-thumb-checked-bg` | `--prx-color-primary-contrast` | Thumb when on |
+| `--prx-switch-invalid` | `--prx-color-danger` | Ring and on-track color when invalid |
+| `--prx-switch-focus-ring` | `--prx-color-focus-ring` | Keyboard focus ring |
+| `--prx-switch-duration` | `160ms` | Transition duration |
+| `--prx-switch-easing` | `cubic-bezier(0.22, 1, 0.36, 1)` | Thumb easing |
+
+The three sizes only change width, height and inset (`sm`: 2rem, 1.25rem, 0.125rem; `md`: 2.5rem, 1.5rem,
+0.1875rem; `lg`: 3rem, 1.75rem, 0.1875rem). To change a size for the whole app, override those variables on
+`.prx-switch[data-size='sm']` (or `md`, `lg`).
+
+Override per instance through `style` or `className`:
+
+```tsx
+<PrxSwitch ariaLabel="Large" style={{ '--prx-switch-width': '3.5rem', '--prx-switch-height': '2rem' }} />
+```
+
+## Unstyled
+
+With `unstyled`, none of the rules above apply, so the variables have no effect. See the **Unstyled**
+story for a complete custom look.
+
+## Light and dark
+
+Nothing in the component is theme-aware. Redefine your tokens under a root attribute, for example
+`<html data-theme="dark">`, and the switch follows. Dark mode needs a lighter `--prx-color-border-strong`
+and `--prx-color-primary`, and a dark `--prx-color-primary-contrast`, so the thumb stays visible on both
+tracks.
+
+In Storybook, the **Theme** toolbar item switches themes. In the canvas the theme is set on `<html>`; on
+the docs page it is scoped to each story, so `LightTheme` and `DarkTheme` can sit side by side. The stories
+ship stand-in tokens in `stories/storybook-theme.css`; swap that import for your real token stylesheet when
+it is ready.
+
+### Wiring the toolbar
+
+Add to `.storybook/preview.ts`:
+
+```ts
+import {
+  prxThemeGlobalTypes,
+  prxThemeInitialGlobals,
+  withPrxTheme,
+} from '../packages/switch/stories/decorators';
+
+export const globalTypes = { ...prxThemeGlobalTypes };
+export const initialGlobals = { ...prxThemeInitialGlobals };
+export const decorators = [withPrxTheme];
+```
+
+The stories apply `withPrxTheme` themselves. If you register it globally as above, remove
+`decorators: [withPrxTheme]` from the story meta so the stage is not wrapped twice. The decorator is
+identical to the checkbox's; move it to a shared Storybook folder if you prefer one copy.

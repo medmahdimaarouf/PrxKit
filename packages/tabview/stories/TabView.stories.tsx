@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { PrxTab, PrxTabView } from "../src";
 const meta = {
-  title: "Components/Panel/TabView",
+  title: "Panel/TabView",
   component: PrxTabView,
   tags: ["autodocs"],
   args: {

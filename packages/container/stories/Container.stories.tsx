@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { PrxContainer } from "../src";
 const meta = {
-  title: "Components/Panel/Container",
+  title: "Panel/Container",
   component: PrxContainer,
   tags: ["autodocs"],
   args: {

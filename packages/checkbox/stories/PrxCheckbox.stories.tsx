@@ -43,7 +43,7 @@ function ControlledCheckbox({ args, updateArgs }: ControlledCheckboxProps) {
 /* -------------------------------------------------------------------------- */
 
 const meta = {
-  title: 'Components/Form/Checkbox',
+  title: 'Form/Checkbox',
   component: PrxCheckbox,
   decorators: [withPrxTheme],
 

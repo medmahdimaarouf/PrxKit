@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { PrxProgress } from "../src";
 const meta = {
-  title: "Components/Misc/ProgressBar",
+  title: "Misc/ProgressBar",
   component: PrxProgress,
   tags: ["autodocs"],
   args: {
