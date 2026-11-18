@@ -367,7 +367,7 @@ function DrawerDemo({
 /* -------------------------------------------------------------------------- */
 
 const meta = {
-  title: 'Components/Overlay/Drawer',
+  title: 'Overlay/Drawer',
   component: PrxDrawer.Root,
   decorators: [withPrxTheme],
 

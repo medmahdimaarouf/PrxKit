@@ -66,7 +66,7 @@ const products: Product[] = [
 ];
 
 const meta = {
-  title: "Components/Panel/DataTable",
+  title: "Data/DataTable",
   component: PrxDataTable.Root,
   tags: ["autodocs"],
   // 1. Remove Storybook's default padding around the canvas

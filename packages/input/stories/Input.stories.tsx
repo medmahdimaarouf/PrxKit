@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react'
 import { PrxInput } from '../src/index'
 const meta = {
-  title: 'Components/Form/Input',
+  title: 'Form/Input',
   component: PrxInput,
   tags: ['autodocs'],
   args: { label: 'Email', placeholder: 'you@example.com' },

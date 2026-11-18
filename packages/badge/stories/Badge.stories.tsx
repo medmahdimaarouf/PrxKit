@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { PrxBadge } from "../src";
 const meta = {
-  title: "Components/Misc/Badge",
+  title: "Misc/Badge",
   component: PrxBadge,
   tags: ["autodocs"],
   args: {

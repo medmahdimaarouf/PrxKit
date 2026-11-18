@@ -1,0 +1,144 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as SwitchStories from '../stories/PrxSwitch.stories';
+
+<Meta of={SwitchStories} />
+
+# PrxSwitch
+
+A control that turns a setting on or off with immediate effect. It is a native
+`<input type="checkbox" role="switch">` with a themed track and thumb on top, so forms, validation,
+form reset and keyboard behavior (Space) work as they do natively.
+
+```tsx
+import { PrxSwitch } from '@prxkit/switch';
+
+<PrxSwitch inputId="basic-switch" checked={checked} onCheckedChange={setChecked} />
+<label htmlFor="basic-switch">Email me when a run fails</label>
+```
+
+## Playground
+
+<Canvas of={SwitchStories.Playground} />
+
+<Controls of={SwitchStories.Playground} />
+
+## Anatomy
+
+| Element | Class | Notes |
+| --- | --- | --- |
+| Root | `.prx-switch` | Receives `className` and `style`. Carries `data-size`, `data-disabled`, `data-invalid`, `data-unstyled`. |
+| Input | `.prx-switch-input` | The real input. Receives `inputClassName`, `inputStyle`, `tabIndex`, and all other props. |
+| Track | `.prx-switch-slider` | Visual track. |
+| Thumb | `.prx-switch-handle` | Visual thumb. |
+
+Checked state is styled from the input itself: `.prx-switch-input:checked + .prx-switch-slider`.
+
+## Labelling
+
+A switch has no label of its own. Name it in one of three ways:
+
+- **A label element.** Set `inputId` and point a `<label htmlFor>` at it. Clicking the label toggles the switch.
+- **`ariaLabel`** when there is no visible text.
+- **`ariaLabelledby`** to point at another element that already names it.
+
+<Canvas of={SwitchStories.Basic} />
+<Canvas of={SwitchStories.WithAriaLabel} />
+<Canvas of={SwitchStories.WithAriaLabelledby} />
+
+## Sizes
+
+`size` accepts `sm`, `md` (default) and `lg`.
+
+| Size | Track | Thumb |
+| --- | --- | --- |
+| `sm` | 2rem × 1.25rem | 1rem |
+| `md` | 2.5rem × 1.5rem | 1.125rem |
+| `lg` | 3rem × 1.75rem | 1.375rem |
+
+<Canvas of={SwitchStories.Sizes} />
+<Canvas of={SwitchStories.SizesWithLabels} />
+
+## Controlled and uncontrolled
+
+Pass `checked` with `onCheckedChange` to control it, or `defaultChecked` to let the switch keep its own
+state. `onCheckedChange(checked, event)` receives the new state; the native `onChange` is still available
+and runs first.
+
+<Canvas of={SwitchStories.Off} />
+<Canvas of={SwitchStories.On} />
+<Canvas of={SwitchStories.DefaultChecked} />
+
+## Disabled, invalid and required
+
+- **`disabled`**: not focusable, not interactive, and left out of the submitted form.
+- **`invalid`**: sets `aria-invalid` and the error color.
+- **`required`**: native `required`, so a form cannot be submitted while the switch is off.
+
+<Canvas of={SwitchStories.Disabled} />
+<Canvas of={SwitchStories.Invalid} />
+
+## Focus, blur and tab order
+
+`onFocus` and `onBlur` are called with the focus event from the input. `tabIndex` sets the tab order of
+the input; `-1` removes it from the Tab sequence.
+
+<Canvas of={SwitchStories.Events} />
+<Canvas of={SwitchStories.CustomTabIndex} />
+
+## In a form
+
+Give the switch a `name` and `value`. When it is on, it is submitted as `name=value`; a switch that is off
+or disabled is left out. Reset restores the initial state.
+
+<Canvas of={SwitchStories.InForm} />
+
+## Styling the input
+
+`inputClassName` and `inputStyle` apply to the native input. Use them for focus styles, cursors or extra
+hit-area tweaks.
+
+<Canvas of={SwitchStories.InputClassAndStyle} />
+
+## Unstyled
+
+`unstyled` removes every default style, **including the rule that hides the native input**. The markup and
+class names stay the same, so you can build any look on top of them. The example below styles all four
+elements from its own stylesheet.
+
+```css
+.custom-switch .prx-switch-input { position: absolute; inset: 0; opacity: 0; }
+.custom-switch .prx-switch-input:checked + .prx-switch-slider { background: green; }
+```
+
+<Canvas of={SwitchStories.Unstyled} />
+
+## All states
+
+<Canvas of={SwitchStories.AllStates} />
+
+## Accessibility
+
+- A native checkbox with `role="switch"`: Space toggles it, Tab moves focus, and screen readers announce
+  it as a switch with an on or off state.
+- `invalid` is exposed as `aria-invalid`, `required` as the native `required`.
+- The focus ring uses `:focus-visible`, so it shows for keyboard users.
+- The off track meets 3:1 contrast against the surface in both themes.
+- `prefers-reduced-motion` removes the transitions, and `forced-colors` uses system colors.
+- With `unstyled`, keeping a visible focus indicator is up to you.
+
+## Theming
+
+Light and dark come from the **Theme** toolbar item. See [Theming](?path=/docs/components-switch-theming--docs).
+
+<Canvas of={SwitchStories.LightTheme} />
+<Canvas of={SwitchStories.DarkTheme} />
+
+## Interaction tests
+
+These stories run in the Interactions panel and with the Storybook test runner:
+
+- `TogglesOnClick`, `TogglesOnLabelClick`, `TogglesWithSpaceKey`
+- `IgnoresInputWhenDisabled`, `CallsFocusAndBlur`
+- `AppliesRequiredAndInvalid`, `AppliesTabIndexAndInputClass`
+- `NamesSwitchFromAriaLabel`, `NamesSwitchFromAriaLabelledby`
+- `MarksRootWhenUnstyled`, `AppliesSize`

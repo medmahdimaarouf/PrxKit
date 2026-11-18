@@ -4,7 +4,7 @@ import { fn } from 'storybook/test'
 import { PrxButton } from '../src/Button'
 
 const meta = {
-  title: 'Components/Button',
+  title: 'Form/Button',
   component: PrxButton,
   args: {
     children: 'Save changes',

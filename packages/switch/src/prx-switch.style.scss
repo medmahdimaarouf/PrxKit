@@ -1,0 +1,175 @@
+// -----------------------------------------------------------------------------
+// PrxSwitch
+//
+// Visual values are component variables (--prx-switch-*) that resolve to global
+// design tokens (--prx-*) with a literal fallback. Re-map the token names to match
+// your token file, or override the variables per instance.
+//
+// Sizes (`data-size`) only change --prx-switch-width / -height / -inset.
+//
+// Everything lives under `:not([data-unstyled])`, so `unstyled` removes ALL default
+// styling, including the rule that hides the native input.
+//
+// State is driven by the native input (:checked, :disabled, :focus-visible), so it
+// also works for uncontrolled usage and form reset.
+// -----------------------------------------------------------------------------
+
+.prx-switch:not([data-unstyled]) {
+  --prx-switch-width: 2.5rem;
+  --prx-switch-height: 1.5rem;
+  --prx-switch-inset: 0.1875rem;
+  --prx-switch-thumb-size: calc(var(--prx-switch-height) - 2 * var(--prx-switch-inset));
+  --prx-switch-radius: 9999px;
+
+  --prx-switch-track-bg: var(--prx-color-border-strong, #8a94a3);
+  --prx-switch-track-bg-hover: var(--prx-color-text-muted, #5b6573);
+  --prx-switch-track-checked-bg: var(--prx-color-primary, #2f5bea);
+  --prx-switch-thumb-bg: var(--prx-color-surface, #ffffff);
+  --prx-switch-thumb-checked-bg: var(--prx-color-primary-contrast, #ffffff);
+  --prx-switch-invalid: var(--prx-color-danger, #c2362b);
+  --prx-switch-focus-ring: var(--prx-color-focus-ring, #2f5bea);
+
+  --prx-switch-duration: 160ms;
+  --prx-switch-easing: cubic-bezier(0.22, 1, 0.36, 1);
+
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  width: var(--prx-switch-width);
+  height: var(--prx-switch-height);
+  vertical-align: middle;
+
+  // ---- sizes -------------------------------------------------------------------
+
+  &[data-size='sm'] {
+    --prx-switch-width: 2rem;
+    --prx-switch-height: 1.25rem;
+    --prx-switch-inset: 0.125rem;
+  }
+
+  &[data-size='lg'] {
+    --prx-switch-width: 3rem;
+    --prx-switch-height: 1.75rem;
+    --prx-switch-inset: 0.1875rem;
+  }
+
+  // ---- native input: invisible but real (focusable, clickable, announced) -----
+
+  .prx-switch-input {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  // ---- track and thumb --------------------------------------------------------
+
+  .prx-switch-slider {
+    position: relative;
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    background: var(--prx-switch-track-bg);
+    border-radius: var(--prx-switch-radius);
+    transition: background-color var(--prx-switch-duration) ease;
+  }
+
+  .prx-switch-handle {
+    position: absolute;
+    top: var(--prx-switch-inset);
+    inset-inline-start: var(--prx-switch-inset);
+    width: var(--prx-switch-thumb-size);
+    height: var(--prx-switch-thumb-size);
+    background: var(--prx-switch-thumb-bg);
+    border-radius: 50%;
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
+    // inset-inline-start (not transform) so the thumb also moves the right way in RTL
+    transition:
+      inset-inline-start var(--prx-switch-duration) var(--prx-switch-easing),
+      background-color var(--prx-switch-duration) ease;
+  }
+
+  // ---- checked -----------------------------------------------------------------
+
+  .prx-switch-input:checked + .prx-switch-slider {
+    background: var(--prx-switch-track-checked-bg);
+
+    .prx-switch-handle {
+      inset-inline-start: calc(100% - var(--prx-switch-thumb-size) - var(--prx-switch-inset));
+      background: var(--prx-switch-thumb-checked-bg);
+    }
+  }
+
+  // ---- hover -------------------------------------------------------------------
+
+  &:not([data-disabled]):hover {
+    .prx-switch-input:not(:checked) + .prx-switch-slider {
+      background: var(--prx-switch-track-bg-hover);
+    }
+
+    .prx-switch-input:checked + .prx-switch-slider {
+      filter: brightness(1.08);
+    }
+  }
+
+  // ---- focus -------------------------------------------------------------------
+
+  .prx-switch-input:focus-visible + .prx-switch-slider {
+    outline: 2px solid var(--prx-switch-focus-ring);
+    outline-offset: 2px;
+  }
+
+  // ---- invalid -----------------------------------------------------------------
+
+  &[data-invalid] {
+    .prx-switch-slider {
+      box-shadow: 0 0 0 2px var(--prx-switch-invalid);
+    }
+
+    .prx-switch-input:checked + .prx-switch-slider {
+      background: var(--prx-switch-invalid);
+    }
+  }
+
+  // ---- disabled ----------------------------------------------------------------
+
+  &[data-disabled] {
+    opacity: 0.5;
+
+    .prx-switch-input {
+      cursor: not-allowed;
+    }
+  }
+
+  // ---- motion and high contrast ------------------------------------------------
+
+  @media (prefers-reduced-motion: reduce) {
+    --prx-switch-duration: 0.01ms;
+  }
+
+  @media (forced-colors: active) {
+    .prx-switch-slider {
+      background: Canvas;
+      border: 2px solid CanvasText;
+    }
+
+    .prx-switch-handle {
+      background: CanvasText;
+      box-shadow: none;
+    }
+
+    .prx-switch-input:checked + .prx-switch-slider {
+      background: Highlight;
+      border-color: Highlight;
+
+      .prx-switch-handle {
+        background: HighlightText;
+      }
+    }
+  }
+}

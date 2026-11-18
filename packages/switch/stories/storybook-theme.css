@@ -1,0 +1,213 @@
+/*
+ * Stand-in tokens for the checkbox stories.
+ * Replace this import with your real token stylesheet once the
+ * --prx-* names below are mapped to it (see doc/Theming.mdx).
+ */
+
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+  --prx-color-bg: #f5f6f8;
+  --prx-color-surface: #ffffff;
+  --prx-color-surface-sunken: #eef0f3;
+  --prx-color-text: #14181f;
+  --prx-color-text-muted: #5b6573;
+  --prx-color-border: #dde1e7;
+  --prx-color-border-strong: #8a94a3;
+  --prx-color-primary: #2f5bea;
+  --prx-color-primary-contrast: #ffffff;
+  --prx-color-danger: #c2362b;
+  --prx-color-focus-ring: #2f5bea;
+  --prx-radius-sm: 0.3125rem;
+  --prx-radius-md: 0.5rem;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --prx-color-bg: #0e1116;
+  --prx-color-surface: #171b22;
+  --prx-color-surface-sunken: #1e232c;
+  --prx-color-text: #e8ebf0;
+  --prx-color-text-muted: #9aa4b2;
+  --prx-color-border: #2a303a;
+  --prx-color-border-strong: #6f7b8c;
+  --prx-color-primary: #7b97ff;
+  --prx-color-primary-contrast: #0b1020;
+  --prx-color-danger: #ff7b6f;
+  --prx-color-focus-ring: #7b97ff;
+}
+
+html[data-theme] body {
+  background: var(--prx-color-bg);
+}
+
+/* ---- story layout --------------------------------------------------------- */
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+.story-stage {
+  box-sizing: border-box;
+  padding: 1.5rem;
+  background: var(--prx-color-bg);
+  color: var(--prx-color-text);
+}
+
+.story-stack {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+}
+
+.story-group {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: start;
+}
+
+.story-group-items {
+  display: grid;
+  gap: 0.6rem;
+  justify-items: start;
+  padding-inline-start: 1.75rem;
+}
+
+.story-matrix {
+  display: grid;
+  grid-template-columns: max-content repeat(3, max-content);
+  gap: 1rem 2rem;
+  align-items: center;
+}
+
+.story-matrix-head {
+  font-size: 0.8125rem;
+  color: var(--prx-color-text-muted);
+}
+
+.story-note {
+  margin: 0;
+  max-width: 28rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--prx-color-text-muted);
+}
+
+.story-btn {
+  padding: 0.5rem 0.9rem;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--prx-color-text);
+  background: var(--prx-color-surface);
+  border: 1px solid var(--prx-color-border);
+  border-radius: var(--prx-radius-md);
+  cursor: pointer;
+}
+
+.story-btn--primary {
+  color: var(--prx-color-primary-contrast);
+  background: var(--prx-color-primary);
+  border-color: transparent;
+}
+
+.story-btn:focus-visible {
+  outline: 2px solid var(--prx-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.story-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.story-output {
+  display: block;
+  min-width: 16rem;
+  padding: 0.6rem 0.75rem;
+  font: 0.8125rem/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--prx-color-text-muted);
+  background: var(--prx-color-surface-sunken);
+  border-radius: var(--prx-radius-md);
+  white-space: pre-wrap;
+}
+
+/* ---- switch story additions ---------------------------------------------- */
+
+.story-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.story-switch-label {
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+
+.story-heading {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+/* A fully custom look for the `unstyled` story. Only structure and class names come from the component. */
+.custom-switch {
+  position: relative;
+  display: inline-block;
+  width: 3rem;
+  height: 1.75rem;
+  vertical-align: middle;
+}
+
+.custom-switch .prx-switch-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.custom-switch .prx-switch-slider {
+  display: block;
+  height: 100%;
+  background: var(--prx-color-border-strong);
+  border-radius: 0.25rem;
+  transition: background-color 140ms ease;
+}
+
+.custom-switch .prx-switch-handle {
+  position: absolute;
+  top: 0.1875rem;
+  left: 0.1875rem;
+  width: 1.375rem;
+  height: 1.375rem;
+  background: var(--prx-color-surface);
+  border-radius: 0.1875rem;
+  transition: transform 140ms ease;
+}
+
+.custom-switch .prx-switch-input:checked + .prx-switch-slider {
+  background: #1f9d68;
+}
+
+.custom-switch .prx-switch-input:checked + .prx-switch-slider .prx-switch-handle {
+  transform: translateX(1.25rem);
+}
+
+.custom-switch .prx-switch-input:focus-visible + .prx-switch-slider {
+  outline: 2px solid var(--prx-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.custom-switch .prx-switch-input:disabled + .prx-switch-slider {
+  opacity: 0.5;
+}
+
+/* Used by the inputClassName story */
+.story-amber-focus:focus-visible + .prx-switch-slider {
+  outline-color: #d97706;
+}

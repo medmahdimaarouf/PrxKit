@@ -230,7 +230,7 @@ function DialogDemo({ content = 'form', backdrop = true, tall, barZ, updateArgs,
 const POSITIONS = ['center', 'left', 'right', 'top', 'bottom', 'topleft', 'topright', 'bottomleft', 'bottomright'];
 
 const meta = {
-  title: 'Components/Overlay/PrxDialog',
+  title: 'Overlay/PrxDialog',
   component: PrxDialog.Root,
   decorators: [withPrxTheme],
   parameters: {

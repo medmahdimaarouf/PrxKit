@@ -25,7 +25,7 @@ import React from 'react'
 import { SideNav } from '../src'
 
 const meta = {
-  title: 'Components/Navigation/SideNav',
+  title: 'Navigation/SideNav',
   component: SideNav.Layout,
   tags: ['autodocs'],
   parameters: {
