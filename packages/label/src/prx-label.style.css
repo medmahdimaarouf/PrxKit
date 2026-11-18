@@ -1,0 +1,44 @@
+
+.prx-label {
+  display: inline-block;
+  color: var(--prx-label-color, var(--prx-color-text-primary));
+  font-family: var(--prx-label-font-family, var(--prx-font-family-base));
+  font-weight: var(--prx-label-font-weight, var(--prx-font-weight-medium));
+  line-height: var(--prx-label-line-height, var(--prx-line-height-normal));
+  cursor: pointer;
+}
+
+/* Sizes */
+
+.prx-label--sm {
+  font-size: var(--prx-label-font-size-sm, var(--prx-font-size-sm));
+}
+
+.prx-label--md {
+  font-size: var(--prx-label-font-size-md, var(--prx-font-size-md));
+}
+
+.prx-label--lg {
+  font-size: var(--prx-label-font-size-lg, var(--prx-font-size-lg));
+}
+
+/* Unstyled */
+
+.prx-label[data-unstyled='true'] {
+  all: unset;
+}
+
+/* Disabled form controls */
+
+.prx-label:has(+ :disabled) {
+  color: var(--prx-label-disabled-color, var(--prx-color-text-disabled));
+  cursor: not-allowed;
+}
+
+/* Optional required indicator support */
+
+.prx-label[data-required='true']::after {
+  content: '*';
+  margin-inline-start: var(--prx-label-required-spacing, 0.25rem);
+  color: var(--prx-label-required-color, var(--prx-color-text-danger));
+}
