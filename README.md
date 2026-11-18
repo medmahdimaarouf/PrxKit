@@ -275,7 +275,7 @@ axe scan of each story.
 One Storybook serves the whole kit (`.storybook/`). It collects `packages/*/src/**/*.stories.tsx`
 and `packages/*/src/**/*.mdx`, so a new package appears without any configuration.
 
-- Stories are named `Components/<Name>`, which makes story ids `components-<name>--<story>`.
+- Stories are named `<Folder>/<Name>`, which makes story ids `components-<name>--<story>`.
 - Each component has one MDX docs page that replaces the auto-generated one, using the same stories.
 - The a11y addon is enabled: its panel shows the same axe checks the E2E tests enforce.
 - `npm run dev` inside a package runs Storybook with only that package (`STORYBOOK_PACKAGE=<name>`).

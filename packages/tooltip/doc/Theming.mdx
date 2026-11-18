@@ -1,0 +1,91 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Components/Tooltip/Theming" />
+
+# Theming
+
+PrxTooltip has no hard-coded colors. Every visual value is a component variable
+(`--prx-tooltip-*`) that resolves to a global design token (`--prx-*`) with a literal fallback:
+
+```scss
+.prx-tooltip-positioner {
+  --prx-tooltip-bg: var(--prx-color-tooltip-bg, var(--prx-color-text, #14181f));
+  --prx-tooltip-fg: var(--prx-color-tooltip-fg, var(--prx-color-surface, #ffffff));
+  --prx-tooltip-radius: var(--prx-radius-md, 0.5rem);
+  --prx-tooltip-shadow: var(--prx-shadow-tooltip, 0 6px 16px rgb(12 16 24 / 0.22));
+}
+```
+
+By default the tooltip uses the **inverse** of the page: the text color as its background and the surface
+color as its text. It therefore stays high contrast in light and dark without any extra tokens. If your
+token set has dedicated tooltip colors, define `--prx-color-tooltip-bg` and `--prx-color-tooltip-fg`.
+
+The token names on the right are placeholders. Point them at the names in your token file in
+`prx-tooltip.style.scss`; the component and its stories need no other change.
+
+## Component variables
+
+The variables are defined on `.prx-tooltip-positioner`, so they are inherited by the popup and arrow.
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `--prx-tooltip-bg` | `--prx-color-tooltip-bg`, else `--prx-color-text` | Popup and arrow background |
+| `--prx-tooltip-fg` | `--prx-color-tooltip-fg`, else `--prx-color-surface` | Popup text |
+| `--prx-tooltip-radius` | `--prx-radius-md` | Popup corner radius |
+| `--prx-tooltip-shadow` | `--prx-shadow-tooltip` | Popup shadow |
+| `--prx-tooltip-padding-x` / `-y` | `--prx-space-3` / `--prx-space-2` | Popup padding |
+| `--prx-tooltip-max-width` | `20rem` | Maximum width, capped at the viewport |
+| `--prx-tooltip-font-size` | `0.8125rem` | Text size |
+| `--prx-tooltip-arrow-size` | `0.5rem` | Width and height of the arrow's square. The positioner also uses it to place the arrow on the edge. |
+| `--prx-tooltip-duration` | `140ms` | Animation duration |
+| `--prx-tooltip-easing` | `cubic-bezier(0.22, 1, 0.36, 1)` | Enter easing |
+
+Override per instance through `style` or `className` on `PrxTooltip.Positioner`:
+
+```tsx
+<PrxTooltip.Positioner style={{ '--prx-tooltip-max-width': '30rem' }}>
+```
+
+## Unstyled
+
+`unstyled` removes the popup and arrow rules (colors, padding, shape, animation) and, on the
+positioner, the default slide direction. Inline positioning set by the component is always kept, and the
+variables above stay defined, so your own rules can reuse them:
+
+```css
+.my-popup { background: var(--prx-tooltip-bg); padding: 1rem; }
+```
+
+If you restyle the arrow, keep it a square that you rotate yourself. The component sets its `left`/`top`
+and the edge it sits on.
+
+## Light and dark
+
+Nothing in the component is theme-aware. The tooltip renders in a portal on `document.body`, so tokens
+must be defined on `:root` (or `body`), not on a wrapper in your app. Switch themes by changing your root
+attribute, for example `<html data-theme="dark">`, and redefine the tokens under it.
+
+In Storybook, the **Theme** toolbar item sets `data-theme` on `<html>`. The stories ship stand-in light
+and dark tokens in `stories/storybook-theme.css`; swap that import for your real token stylesheet when it is
+ready.
+
+### Wiring the toolbar
+
+Add to `.storybook/preview.ts`:
+
+```ts
+import {
+  prxThemeGlobalTypes,
+  prxThemeInitialGlobals,
+  withPrxTheme,
+} from '../packages/tooltip/stories/decorators';
+
+export const globalTypes = { ...prxThemeGlobalTypes };
+export const initialGlobals = { ...prxThemeInitialGlobals };
+export const decorators = [withPrxTheme];
+```
+
+The stories apply `withPrxTheme` themselves. If you register it globally as above, remove
+`decorators: [withPrxTheme]` from the story meta so the stage is not wrapped twice. The decorator matches
+the drawer's and dialog's (with a stage wrapper added); move it to a shared Storybook folder if you prefer
+one copy.
