@@ -1,0 +1,190 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as TooltipStories from '../stories/PrxTooltip.stories';
+
+<Meta of={TooltipStories} />
+
+# PrxTooltip
+
+A small popup that describes its trigger. It opens when the pointer rests on the trigger or the trigger
+receives keyboard focus, and closes when either leaves. Use it for short supporting text, never for
+information people need in order to complete a task.
+
+## Anatomy
+
+```tsx
+import { PrxTooltip } from '@prxkit/tooltip';
+
+<PrxTooltip.Manager>
+  <PrxTooltip.Root>
+    <PrxTooltip.Trigger as={Button} variant="outlined">
+      Hover me
+    </PrxTooltip.Trigger>
+    <PrxTooltip.Portal>
+      <PrxTooltip.Positioner sideOffset={8}>
+        <PrxTooltip.Popup>
+          <div>Quick Tip</div>
+          <div>You can use tooltips to display helpful information on hover.</div>
+          <PrxTooltip.Arrow />
+        </PrxTooltip.Popup>
+      </PrxTooltip.Positioner>
+    </PrxTooltip.Portal>
+  </PrxTooltip.Root>
+</PrxTooltip.Manager>
+```
+
+| Part | Class | Notes |
+| --- | --- | --- |
+| `Manager` | none | Optional. Shares delays between tooltips and makes the next one open instantly. Renders no element. |
+| `Root` | none | State, delays and behavior of one tooltip. Renders no element. |
+| `Trigger` | none | Renders a `<button>`, or the element or component you pass as `as`. |
+| `Portal` | none | Mounts the tooltip on `document.body` while it is open. |
+| `Positioner` | `.prx-tooltip-positioner` | Places the tooltip next to the anchor. Owns side, align, offsets, collisions and z-index. |
+| `Popup` | `.prx-tooltip-popup` | The tooltip itself, `role="tooltip"`. |
+| `Arrow` | `.prx-tooltip-arrow` | Optional pointer towards the anchor. Place it inside `Popup`. |
+
+Positioning uses [Floating UI](https://floating-ui.com/). Coordinates are applied directly to the DOM, so
+scrolling and resizing do not re-render React.
+
+## Playground
+
+<Canvas of={TooltipStories.Playground} />
+
+<Controls of={TooltipStories.Playground} />
+
+## The trigger
+
+`Trigger` renders a `<button>`. Pass `as` for anything else: an element name (`as="span"`, `as="a"`) or a
+component (`as={Button}`), which then receives its own props (`variant`, `severity`, …).
+
+A custom component must **forward its `ref`** and **spread unknown props onto a DOM element**, since the
+trigger attaches its handlers, `aria-describedby` and `ref` to it. A non-interactive element such as a
+`span` needs `tabIndex={0}` so keyboard users can reach it.
+
+<Canvas of={TooltipStories.AsPolymorphic} />
+
+## Opening and closing
+
+- **Hover** opens after `openDelay` (default 600 ms) and closes after `closeDelay` (default 100 ms).
+- **Keyboard focus** (only `:focus-visible`) opens immediately. Blur closes it.
+- **Pressing** the trigger closes it. **Escape** closes it, and does not close a dialog or drawer around it.
+- Touch does not open tooltips.
+
+`open` and `onOpenChange` control it from outside; without `open` the tooltip manages its own state.
+`defaultOpen` sets the initial state. `onOpenChange(open, reason)` reports `hover`, `focus`, `press`,
+`escape` or `manager`. `onExitComplete` fires after the closing animation, when the tooltip is gone.
+
+<Canvas of={TooltipStories.Controlled} />
+<Canvas of={TooltipStories.DefaultOpen} />
+<Canvas of={TooltipStories.Disabled} />
+<Canvas of={TooltipStories.Events} />
+
+### Delays
+
+<Canvas of={TooltipStories.Delays} />
+
+### Interactive tooltips
+
+By default the tooltip closes as soon as the pointer leaves the trigger, and never blocks clicks beneath
+it. With `interactive`, the pointer can cross onto the tooltip to select text or use a link; an invisible
+bridge covers the gap set by `sideOffset`. Focus inside the tooltip keeps it open too.
+
+<Canvas of={TooltipStories.Interactive} />
+
+## Manager
+
+`Manager` coordinates the tooltips inside it.
+
+- Only one tooltip is open at a time.
+- After a tooltip closes, the next one opens with no delay for `timeout` ms (default 400), so moving
+  along a row of buttons feels instant. Wait longer and the normal delay returns.
+- `openDelay`, `closeDelay` and `unstyled` are defaults for every tooltip inside. A tooltip's own props win.
+
+<Canvas of={TooltipStories.Manager} />
+<Canvas of={TooltipStories.ManagerWithOverrides} />
+
+## Positioning
+
+`side` (`top`, `right`, `bottom`, `left`) and `align` (`start`, `center`, `end`) choose the preferred
+placement. `sideOffset` is the distance from the anchor and `alignOffset` slides the tooltip along the
+side.
+
+<Canvas of={TooltipStories.Sides} />
+<Canvas of={TooltipStories.Alignments} />
+<Canvas of={TooltipStories.Offsets} />
+
+### Collisions
+
+When there is not enough room, `flip` (default on) moves the tooltip to the opposite side and `shift`
+(default on) slides it along the side so it stays inside the boundary. `boundary` replaces the default
+(the clipping ancestors of the anchor) with an element, several elements, or a ref.
+`hideWhenDetached` hides the tooltip while its anchor is scrolled out of view.
+`onPlacementChange({ side, align })` fires when the final placement differs from the previous one.
+
+<Canvas of={TooltipStories.FlipAndShift} />
+<Canvas of={TooltipStories.Boundary} />
+<Canvas of={TooltipStories.HideWhenDetached} />
+
+### Strategy
+
+`strategy` is `absolute` (default) or `fixed`. Use `fixed` when the anchor sits in a fixed container.
+
+<Canvas of={TooltipStories.FixedStrategy} />
+
+### Anchors
+
+By default the tooltip is anchored to the trigger. `anchor` on `Root` or `Positioner` points it somewhere
+else: an element, a ref, or a virtual element (any object with `getBoundingClientRect`). `Positioner`'s
+`anchor` wins over `Root`'s.
+
+<Canvas of={TooltipStories.CustomAnchor} />
+<Canvas of={TooltipStories.FollowCursor} />
+
+Two advanced props let you bring your own elements: `content` (the element that is positioned, when it is
+not the `Positioner` itself) and `arrow` (the arrow element, when it is not a `PrxTooltip.Arrow`).
+
+### Arrow
+
+<Canvas of={TooltipStories.WithoutArrow} />
+
+## Stacking
+
+`baseZIndex` (default `1100`, above the dialog and drawer defaults) sets where the tooltip sits. With
+`autoZIndex` (default on), a tooltip opened later is placed above earlier ones.
+
+<Canvas of={TooltipStories.BaseZIndex} />
+
+## Unstyled
+
+`unstyled` removes the default look of the popup and arrow (on `Root`, or as a default for every tooltip
+through `Manager`). On `Positioner` it removes the default motion. Positioning is never removed, so an
+unstyled tooltip still lands in the right place. The component variables stay defined for your own rules.
+
+<Canvas of={TooltipStories.Unstyled} />
+<Canvas of={TooltipStories.UnstyledViaManager} />
+
+## Accessibility
+
+- The popup has `role="tooltip"`. While it is open, the trigger gets `aria-describedby` pointing at it.
+- Keyboard users get the tooltip when they focus the trigger, with no delay, and Escape dismisses it.
+- A tooltip describes its trigger; it is not a way to name it. Give icon-only triggers an `aria-label`.
+- Do not put essential content in a tooltip: it is not shown on touch devices.
+- Disabled buttons do not fire pointer events. Use `as="span"` with `tabIndex={0}`, or wrap the button.
+- `prefers-reduced-motion` removes the animation.
+
+## Theming
+
+Light and dark are available from the **Theme** toolbar item. See [Theming](?path=/docs/components-tooltip-theming--docs).
+
+<Canvas of={TooltipStories.LightTheme} />
+<Canvas of={TooltipStories.DarkTheme} />
+
+## Interaction tests
+
+These stories run in the Interactions panel and with the Storybook test runner:
+
+- `ShowsAfterOpenDelay`, `HidesWhenPointerLeaves`, `ShowsOnKeyboardFocusWithoutDelay`
+- `ClosesOnEscape`, `ClosesWhenTriggerIsPressed`, `DescribesTheTrigger`
+- `DisabledNeverOpens`, `DefaultOpenIsVisible`, `InteractiveStaysOpenOverTheTooltip`
+- `ReportsOpenChangeAndExitComplete`, `ManagerOpensNextTooltipInstantly`
+- `FlipsWhenThereIsNoRoom`
+- `UnstyledMarksPopupAndArrow`, `UnstyledCascadesFromManager`, `RendersTriggerAsTheGivenElement`

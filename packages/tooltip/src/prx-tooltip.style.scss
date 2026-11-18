@@ -1,0 +1,137 @@
+// -----------------------------------------------------------------------------
+// PrxTooltip
+//
+// Every visual value is a component variable (--prx-tooltip-*) that resolves to a
+// global design token (--prx-*) with a literal fallback. Re-map the token names on
+// the right-hand side to match your token file, or override the variables per
+// instance.
+//
+// What `unstyled` removes:
+//   - Popup / Arrow: all cosmetic rules (colors, padding, size, shape, animation)
+//   - Positioner:    the default motion (slide direction and transform origin)
+// Positioning itself (inline styles set by the component) is never removed, and the
+// variables below are always defined so your own rules can reuse them.
+// -----------------------------------------------------------------------------
+
+@keyframes prx-tooltip-in {
+  from {
+    opacity: 0;
+    transform: translate(var(--prx-tooltip-enter-x, 0), var(--prx-tooltip-enter-y, 0)) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes prx-tooltip-out {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translate(var(--prx-tooltip-enter-x, 0), var(--prx-tooltip-enter-y, 0)) scale(0.96);
+  }
+}
+
+// ---- positioner -------------------------------------------------------------
+
+.prx-tooltip-positioner {
+  --prx-tooltip-bg: var(--prx-color-tooltip-bg, var(--prx-color-text, #14181f));
+  --prx-tooltip-fg: var(--prx-color-tooltip-fg, var(--prx-color-surface, #ffffff));
+  --prx-tooltip-radius: var(--prx-radius-md, 0.5rem);
+  --prx-tooltip-shadow: var(--prx-shadow-tooltip, 0 6px 16px rgb(12 16 24 / 0.22));
+  --prx-tooltip-padding-x: var(--prx-space-3, 0.625rem);
+  --prx-tooltip-padding-y: var(--prx-space-2, 0.375rem);
+  --prx-tooltip-max-width: 20rem;
+  --prx-tooltip-font-size: 0.8125rem;
+  --prx-tooltip-arrow-size: 0.5rem;
+
+  --prx-tooltip-duration: 140ms;
+  --prx-tooltip-easing: cubic-bezier(0.22, 1, 0.36, 1);
+
+  // Functional, so it also applies when unstyled: an invisible bridge around an interactive
+  // tooltip keeps it open while the pointer crosses the gap (`sideOffset`) from the trigger.
+  &[data-interactive]::before {
+    content: '';
+    position: absolute;
+    inset: calc(-1 * var(--prx-tooltip-side-offset, 0px));
+  }
+}
+
+// motion defaults: the popup slides in from the side facing the anchor
+.prx-tooltip-positioner:not([data-unstyled]) {
+  &[data-side='top'] {
+    --prx-tooltip-enter-x: 0;
+    --prx-tooltip-enter-y: 0.25rem;
+    --prx-tooltip-origin: bottom center;
+  }
+
+  &[data-side='bottom'] {
+    --prx-tooltip-enter-x: 0;
+    --prx-tooltip-enter-y: -0.25rem;
+    --prx-tooltip-origin: top center;
+  }
+
+  &[data-side='left'] {
+    --prx-tooltip-enter-x: 0.25rem;
+    --prx-tooltip-enter-y: 0;
+    --prx-tooltip-origin: center right;
+  }
+
+  &[data-side='right'] {
+    --prx-tooltip-enter-x: -0.25rem;
+    --prx-tooltip-enter-y: 0;
+    --prx-tooltip-origin: center left;
+  }
+}
+
+// ---- popup ------------------------------------------------------------------
+
+.prx-tooltip-popup:not([data-unstyled]) {
+  box-sizing: border-box;
+  max-width: min(var(--prx-tooltip-max-width), calc(100vw - 1rem));
+  padding: var(--prx-tooltip-padding-y) var(--prx-tooltip-padding-x);
+  color: var(--prx-tooltip-fg);
+  background: var(--prx-tooltip-bg);
+  border-radius: var(--prx-tooltip-radius);
+  box-shadow: var(--prx-tooltip-shadow);
+  font-family: var(--prx-font-family, inherit);
+  font-size: var(--prx-tooltip-font-size);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  transform-origin: var(--prx-tooltip-origin, center);
+  animation: prx-tooltip-in var(--prx-tooltip-duration) var(--prx-tooltip-easing) both;
+
+  &[data-state='closed'] {
+    animation-name: prx-tooltip-out;
+    animation-timing-function: ease-in;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: underline;
+  }
+}
+
+// ---- arrow ------------------------------------------------------------------
+// Placement (left/top and the edge it sits on) is set inline by the positioner.
+
+.prx-tooltip-arrow:not([data-unstyled]) {
+  width: var(--prx-tooltip-arrow-size);
+  height: var(--prx-tooltip-arrow-size);
+  background: var(--prx-tooltip-bg);
+  border-radius: 0.0625rem;
+  transform: rotate(45deg);
+}
+
+// ---- motion preferences -----------------------------------------------------
+// A near-zero duration (rather than `none`) keeps `animationend` firing, so the
+// tooltip still unmounts right after closing.
+
+@media (prefers-reduced-motion: reduce) {
+  .prx-tooltip-positioner {
+    --prx-tooltip-duration: 0.01ms;
+  }
+}
