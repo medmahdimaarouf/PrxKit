@@ -1,0 +1,110 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Components/Menu/Theming" />
+
+# Theming
+
+PrxMenu has no hard-coded colors. Every visual value is a component variable
+(`--prx-menu-*`) that resolves to a global design token (`--prx-*`) with a literal fallback:
+
+```scss
+.prx-menu-positioner {
+  --prx-menu-bg: var(--prx-color-surface, #ffffff);
+  --prx-menu-fg: var(--prx-color-text, #14181f);
+  --prx-menu-fg-muted: var(--prx-color-text-muted, #5b6573);
+  --prx-menu-border: var(--prx-color-border, #dde1e7);
+  --prx-menu-shadow: var(--prx-shadow-overlay, 0 12px 32px rgb(12 16 24 / 0.2));
+  --prx-menu-radius: var(--prx-radius-lg, 0.75rem);
+  --prx-menu-item-hover-bg: var(--prx-color-surface-sunken, #eef0f3);
+}
+```
+
+The token names on the right are placeholders. Point them at the names in your token file in
+`prx-menu.style.scss`; the component and its stories need no other change.
+
+## Component variables
+
+The variables are defined on `.prx-menu-positioner`, so every part inside inherits them.
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `--prx-menu-bg` | `--prx-color-surface` | Popup and arrow background |
+| `--prx-menu-fg` | `--prx-color-text` | Item text |
+| `--prx-menu-fg-muted` | `--prx-color-text-muted` | Labels and item icons |
+| `--prx-menu-border` | `--prx-color-border` | Popup outline, separators, arrow edges |
+| `--prx-menu-shadow` | `--prx-shadow-overlay` | Popup shadow |
+| `--prx-menu-radius` | `--prx-radius-lg` | Popup corner radius |
+| `--prx-menu-padding` | `--prx-space-1` | Space between the popup edge and the items |
+| `--prx-menu-item-radius` | `--prx-radius-md` | Item corner radius |
+| `--prx-menu-item-padding-x` / `-y` | `--prx-space-3` / `--prx-space-2` | Item and label padding |
+| `--prx-menu-item-gap` | `--prx-space-2` | Gap between an icon and the text |
+| `--prx-menu-item-hover-bg` | `--prx-color-surface-sunken` | Highlighted (focused) item |
+| `--prx-menu-focus-ring` | `--prx-color-focus-ring` | Keyboard focus ring on an item |
+| `--prx-menu-min-width` | `10rem` | Minimum popup width |
+| `--prx-menu-max-height` | `24rem` | The list scrolls beyond this height |
+| `--prx-menu-font-size` | `0.875rem` | Text size |
+| `--prx-menu-arrow-size` | `0.5rem` | Width and height of the arrow's square. The positioner also uses it to place the arrow on the edge. |
+| `--prx-menu-duration` | `140ms` | Animation duration |
+| `--prx-menu-easing` | `cubic-bezier(0.22, 1, 0.36, 1)` | Enter easing |
+
+Override per instance through `style` or `className` on `PrxMenu.Positioner`:
+
+```tsx
+<PrxMenu.Positioner style={{ '--prx-menu-min-width': '16rem' }}>
+```
+
+Set the width of a single menu with `className` on `PrxMenu.Popup`, as in `className="w-40"`.
+
+## States you can style
+
+| Attribute | On | Meaning |
+| --- | --- | --- |
+| `data-highlighted` | item | The item has focus (keyboard or pointer). Also matches `:focus`. |
+| `data-disabled` | item | The item is disabled. |
+| `data-checked` | checkbox and radio items | The item is on. |
+| `data-kind` | item | `item`, `checkbox` or `radio`. |
+| `data-state` | trigger, positioner, popup | `open` or `closed`. |
+| `data-side`, `data-align` | positioner, popup, arrow | The final placement, after any flip. |
+
+## Unstyled
+
+`unstyled` removes the cosmetic rules of the popup, list, group, label, separator, items, indicators and
+arrow and, on the positioner, the default slide direction. Inline positioning set by the component is always
+kept, and the variables above stay defined, so your own rules can reuse them:
+
+```css
+.my-item[data-highlighted] { background: var(--prx-menu-item-hover-bg); }
+```
+
+If you restyle the arrow, keep it a square that you rotate yourself. The component sets its `left`/`top`
+and the edge it sits on.
+
+## Light and dark
+
+Nothing in the component is theme-aware. The menu renders in a portal on `document.body`, so tokens must be
+defined on `:root` (or `body`), not on a wrapper in your app. Switch themes by changing your root attribute,
+for example `<html data-theme="dark">`, and redefine the tokens under it.
+
+In Storybook, the **Theme** toolbar item sets `data-theme` on `<html>`. The stories ship stand-in light and
+dark tokens in `stories/storybook-theme.css`; swap that import for your real token stylesheet when it is
+ready.
+
+### Wiring the toolbar
+
+Add to `.storybook/preview.ts`:
+
+```ts
+import {
+  prxThemeGlobalTypes,
+  prxThemeInitialGlobals,
+  withPrxTheme,
+} from '../packages/menu/stories/decorators';
+
+export const globalTypes = { ...prxThemeGlobalTypes };
+export const initialGlobals = { ...prxThemeInitialGlobals };
+export const decorators = [withPrxTheme];
+```
+
+The stories apply `withPrxTheme` themselves. If you register it globally as above, remove
+`decorators: [withPrxTheme]` from the story meta so the stage is not wrapped twice. The decorator is the
+same as the tooltip's; move it to a shared Storybook folder if you prefer one copy.

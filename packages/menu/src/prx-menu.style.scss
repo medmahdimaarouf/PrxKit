@@ -1,0 +1,255 @@
+// -----------------------------------------------------------------------------
+// PrxMenu
+//
+// Every visual value is a component variable (--prx-menu-*) that resolves to a
+// global design token (--prx-*) with a literal fallback. Re-map the token names on
+// the right-hand side to match your token file, or override the variables per
+// instance.
+//
+// What `unstyled` removes:
+//   - Popup, List, Group, Label, Separator, Item, indicator, Arrow: all cosmetic rules
+//   - Positioner: the default motion (slide direction and transform origin)
+// Positioning (inline styles set by the component) is never removed, and the variables
+// below are always defined so your own rules can reuse them.
+//
+// Highlighted items carry [data-highlighted] and are also :focus, so keyboard and
+// pointer highlighting look the same.
+// -----------------------------------------------------------------------------
+
+@keyframes prx-menu-in {
+  from {
+    opacity: 0;
+    transform: translate(var(--prx-menu-enter-x, 0), var(--prx-menu-enter-y, 0)) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes prx-menu-out {
+  from {
+    opacity: 1;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    transform: translate(var(--prx-menu-enter-x, 0), var(--prx-menu-enter-y, 0)) scale(0.97);
+  }
+}
+
+// ---- positioner -------------------------------------------------------------
+
+.prx-menu-positioner {
+  --prx-menu-bg: var(--prx-color-surface, #ffffff);
+  --prx-menu-fg: var(--prx-color-text, #14181f);
+  --prx-menu-fg-muted: var(--prx-color-text-muted, #5b6573);
+  --prx-menu-border: var(--prx-color-border, #dde1e7);
+  --prx-menu-shadow: var(--prx-shadow-overlay, 0 12px 32px rgb(12 16 24 / 0.2));
+  --prx-menu-radius: var(--prx-radius-lg, 0.75rem);
+  --prx-menu-padding: var(--prx-space-1, 0.25rem);
+
+  --prx-menu-item-radius: var(--prx-radius-md, 0.5rem);
+  --prx-menu-item-padding-x: var(--prx-space-3, 0.625rem);
+  --prx-menu-item-padding-y: var(--prx-space-2, 0.4375rem);
+  --prx-menu-item-gap: var(--prx-space-2, 0.5rem);
+  --prx-menu-item-hover-bg: var(--prx-color-surface-sunken, #eef0f3);
+
+  --prx-menu-min-width: 10rem;
+  --prx-menu-max-height: 24rem;
+  --prx-menu-font-size: 0.875rem;
+  --prx-menu-arrow-size: 0.5rem;
+  --prx-menu-focus-ring: var(--prx-color-focus-ring, #2f5bea);
+
+  --prx-menu-duration: 140ms;
+  --prx-menu-easing: cubic-bezier(0.22, 1, 0.36, 1);
+
+  // Functional, so it also applies when unstyled: with `openOnHover`, an invisible bridge around the
+  // menu keeps it open while the pointer crosses the gap (`sideOffset`) from the trigger.
+  &[data-hover]::before {
+    content: '';
+    position: absolute;
+    inset: calc(-1 * var(--prx-menu-side-offset, 0px));
+  }
+}
+
+// motion defaults: the menu slides in from the side facing the anchor
+.prx-menu-positioner:not([data-unstyled]) {
+  &[data-side='top'] {
+    --prx-menu-enter-x: 0;
+    --prx-menu-enter-y: 0.25rem;
+    --prx-menu-origin: bottom center;
+  }
+
+  &[data-side='bottom'] {
+    --prx-menu-enter-x: 0;
+    --prx-menu-enter-y: -0.25rem;
+    --prx-menu-origin: top center;
+  }
+
+  &[data-side='left'] {
+    --prx-menu-enter-x: 0.25rem;
+    --prx-menu-enter-y: 0;
+    --prx-menu-origin: center right;
+  }
+
+  &[data-side='right'] {
+    --prx-menu-enter-x: -0.25rem;
+    --prx-menu-enter-y: 0;
+    --prx-menu-origin: center left;
+  }
+}
+
+// ---- popup ------------------------------------------------------------------
+
+.prx-menu-popup:not([data-unstyled]) {
+  box-sizing: border-box;
+  min-width: var(--prx-menu-min-width);
+  padding: var(--prx-menu-padding);
+  color: var(--prx-menu-fg);
+  background: var(--prx-menu-bg);
+  border: 1px solid var(--prx-menu-border);
+  border-radius: var(--prx-menu-radius);
+  box-shadow: var(--prx-menu-shadow);
+  font-family: var(--prx-font-family, inherit);
+  font-size: var(--prx-menu-font-size);
+  line-height: 1.4;
+  transform-origin: var(--prx-menu-origin, top center);
+  animation: prx-menu-in var(--prx-menu-duration) var(--prx-menu-easing) both;
+
+  &[data-state='closed'] {
+    animation-name: prx-menu-out;
+    animation-timing-function: ease-in;
+    pointer-events: none;
+  }
+}
+
+// ---- list -------------------------------------------------------------------
+
+.prx-menu-list:not([data-unstyled]) {
+  max-height: var(--prx-menu-max-height);
+  overscroll-behavior: contain;
+  outline: none; // focus lands here when the menu opens by pointer; items show their own highlight
+}
+
+// ---- group, label, separator ------------------------------------------------
+
+.prx-menu-label:not([data-unstyled]) {
+  padding: var(--prx-menu-item-padding-y) var(--prx-menu-item-padding-x);
+  color: var(--prx-menu-fg-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.3;
+  user-select: none;
+}
+
+.prx-menu-separator:not([data-unstyled]) {
+  height: 1px;
+  margin: var(--prx-menu-padding) calc(-1 * var(--prx-menu-padding));
+  background: var(--prx-menu-border);
+}
+
+// ---- items ------------------------------------------------------------------
+
+.prx-menu-item:not([data-unstyled]) {
+  display: flex;
+  align-items: center;
+  gap: var(--prx-menu-item-gap);
+  box-sizing: border-box;
+  padding: var(--prx-menu-item-padding-y) var(--prx-menu-item-padding-x);
+  color: inherit;
+  border-radius: var(--prx-menu-item-radius);
+  outline: none;
+  text-decoration: none;
+  cursor: default;
+  user-select: none;
+  cursor: pointer;
+  // icons placed in an item keep their size and take the muted color
+  > svg {
+    flex: none;
+    width: 1rem;
+    height: 1rem;
+    color: var(--prx-menu-fg-muted);
+  }
+
+  &:focus,
+  &[data-highlighted] {
+    background: var(--prx-menu-item-hover-bg);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--prx-menu-focus-ring);
+    outline-offset: -2px;
+  }
+
+  &[data-disabled] {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+
+  // checkbox and radio items reserve a column so labels line up
+  &[data-kind='checkbox'],
+  &[data-kind='radio'] {
+    padding-inline-start: var(--prx-space-2, 0.5rem);
+  }
+}
+
+.prx-menu-item-indicator:not([data-unstyled]) {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 1rem;
+  height: 1rem;
+  color: var(--prx-menu-fg);
+}
+
+// ---- arrow ------------------------------------------------------------------
+// Placement (left/top and the edge it sits on) is set inline by the positioner.
+
+.prx-menu-arrow:not([data-unstyled]) {
+  width: var(--prx-menu-arrow-size);
+  height: var(--prx-menu-arrow-size);
+  background: var(--prx-menu-bg);
+  border-radius: 0.0625rem;
+  transform: rotate(45deg);
+
+  &[data-side='bottom'] {
+    border-top: 1px solid var(--prx-menu-border);
+    border-left: 1px solid var(--prx-menu-border);
+  }
+
+  &[data-side='top'] {
+    border-right: 1px solid var(--prx-menu-border);
+    border-bottom: 1px solid var(--prx-menu-border);
+  }
+
+  &[data-side='left'] {
+    border-top: 1px solid var(--prx-menu-border);
+    border-right: 1px solid var(--prx-menu-border);
+  }
+
+  &[data-side='right'] {
+    border-bottom: 1px solid var(--prx-menu-border);
+    border-left: 1px solid var(--prx-menu-border);
+  }
+}
+
+// ---- motion and contrast preferences ----------------------------------------
+// A near-zero duration (rather than `none`) keeps `animationend` firing, so the
+// menu still unmounts right after closing.
+
+@media (prefers-reduced-motion: reduce) {
+  .prx-menu-positioner {
+    --prx-menu-duration: 0.01ms;
+  }
+}
+
+@media (forced-colors: active) {
+  .prx-menu-item:not([data-unstyled]) {
+    &:focus,
+    &[data-highlighted] {
+      color: HighlightText;
+      background: Highlight;
+    }
+  }
+}

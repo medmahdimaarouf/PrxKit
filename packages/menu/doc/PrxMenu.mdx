@@ -1,0 +1,243 @@
+import { Meta, Canvas, Controls } from '@storybook/addon-docs/blocks';
+import * as MenuStories from '../stories/PrxMenu.stories';
+
+<Meta of={MenuStories} />
+
+# PrxMenu
+
+A list of actions that opens from a trigger: account menus, row actions, "more" buttons. By default it
+follows the WAI-ARIA menu button pattern, so it works fully from the keyboard.
+
+## Anatomy
+
+```tsx
+import { PrxMenu } from '@prxkit/menu';
+
+<PrxMenu.Root>
+  <PrxMenu.Trigger as={Button} severity="secondary" variant="outlined">
+    Account
+  </PrxMenu.Trigger>
+  <PrxMenu.Portal>
+    <PrxMenu.Positioner sideOffset={4}>
+      <PrxMenu.Popup className="w-40">
+        <PrxMenu.List>
+          <PrxMenu.Group>
+            <PrxMenu.Label>My Account</PrxMenu.Label>
+            <PrxMenu.Item><User /> Profile</PrxMenu.Item>
+            <PrxMenu.Item><CreditCard /> Billing</PrxMenu.Item>
+          </PrxMenu.Group>
+          <PrxMenu.Separator />
+          <PrxMenu.Group>
+            <PrxMenu.Label>Workspace</PrxMenu.Label>
+            <PrxMenu.Item><Cog /> Settings</PrxMenu.Item>
+          </PrxMenu.Group>
+        </PrxMenu.List>
+      </PrxMenu.Popup>
+    </PrxMenu.Positioner>
+  </PrxMenu.Portal>
+</PrxMenu.Root>
+```
+
+| Part | Class | Notes |
+| --- | --- | --- |
+| `Root` | none | State, timing and keyboard coordination. Renders no element. |
+| `Trigger` | none | A `<button>`, or the element or component you pass as `as`. |
+| `Portal` | none | Mounts on `document.body` (or in place, with `appendTo="self"`). |
+| `Positioner` | `.prx-menu-positioner` | Places the menu next to the anchor. |
+| `Popup` | `.prx-menu-popup` | The visible surface. |
+| `List` | `.prx-menu-list` | `role="menu"`. Owns arrow keys and typeahead. |
+| `Group` | `.prx-menu-group` | `role="group"`, named by its `Label`. |
+| `Label` | `.prx-menu-label` | A heading for a group. Not focusable. |
+| `Item` | `.prx-menu-item` | `role="menuitem"`. Renders a `div`, or `as` a link or component. |
+| `CheckboxItem` | `.prx-menu-item` | `role="menuitemcheckbox"`. On or off. |
+| `RadioGroup`, `RadioItem` | `.prx-menu-group`, `.prx-menu-item` | `role="menuitemradio"`. One choice at a time. |
+| `Separator` | `.prx-menu-separator` | A line between groups. |
+| `Arrow` | `.prx-menu-arrow` | Optional pointer towards the anchor. Place it inside `Popup`. |
+
+Positioning uses [Floating UI](https://floating-ui.com/). Coordinates are applied directly to the DOM,
+so scrolling and resizing do not re-render React.
+
+## Playground
+
+<Canvas of={MenuStories.Playground} />
+
+<Controls of={MenuStories.Playground} />
+
+## Opening and closing
+
+The trigger toggles the menu. `open` and `onOpenChange` control it from outside; without `open` the menu
+manages its own state, and `defaultOpen` sets the initial state.
+
+`onOpenChange(open, reason)` reports why: `trigger`, `hover`, `keyboard`, `select`, `escape`, `outside`,
+`blur` or `programmatic`.
+
+- **Escape** closes the menu and returns focus to the trigger. It does not close a dialog or drawer around it.
+- **Pressing outside** closes it. The press still reaches what was pressed.
+- **Focus leaving** the menu closes it.
+- Focus goes back to the trigger when the menu closes, except after a press elsewhere.
+
+<Canvas of={MenuStories.Account} />
+<Canvas of={MenuStories.DefaultOpen} />
+<Canvas of={MenuStories.Controlled} />
+<Canvas of={MenuStories.WithArrow} />
+
+### Opening on hover
+
+With `openOnHover`, resting the pointer on the trigger opens the menu after `openDelay` (default 100 ms).
+A menu opened this way closes `closeDelay` (default 0 ms) after the pointer leaves both the trigger and the
+menu; an invisible bridge covers the gap set by `sideOffset`. Clicking the trigger pins the menu open.
+`openDelay` and `closeDelay` only apply to hover.
+
+<Canvas of={MenuStories.OpenOnHover} />
+
+## Items and selection
+
+`Item` renders a `div`. Pass `as="a" href="…"` for a link, or a component. Selecting an item (click, Enter or
+Space) calls its `onSelect`, then `Root`'s `onSelect`, then closes the menu.
+
+`onSelect(event)` receives `{ value, element, originalEvent, preventDefault() }`. Giving items a `value`
+tells you which one was chosen.
+
+- **`closeOnSelect`** on `Root` (default `true`) controls whether selecting closes the menu. A single item can
+  override it with its own `closeOnSelect`. Checkbox and radio items stay open by default.
+- **`event.preventDefault()`** inside `onSelect` keeps the menu open for that selection.
+- **`disabled`** items cannot be selected and are skipped by the arrow keys.
+
+<Canvas of={MenuStories.SelectionBehavior} />
+<Canvas of={MenuStories.ItemsAsLinks} />
+<Canvas of={MenuStories.DisabledItems} />
+<Canvas of={MenuStories.Events} />
+
+### Checkbox and radio items
+
+`CheckboxItem` takes `checked` and `onCheckedChange` (or `defaultChecked`). `RadioGroup` takes `value` and
+`onValueChange` (or `defaultValue`), and each `RadioItem` a `value`. They show a check or dot, and can
+replace it with `indicator`.
+
+<Canvas of={MenuStories.CheckboxAndRadioItems} />
+
+### Long menus
+
+<Canvas of={MenuStories.LongList} />
+
+## Keyboard
+
+With `composite` (the default) the menu is one tab stop and focus moves inside it:
+
+| Key | Action |
+| --- | --- |
+| Enter, Space, ArrowDown on the trigger | Open, focus the first item |
+| ArrowUp on the trigger | Open, focus the last item |
+| ArrowDown, ArrowUp | Next or previous item (wraps) |
+| Home, End | First or last item |
+| A letter | Jump to the next item that starts with it. Typing more letters narrows the search |
+| Enter, Space | Select the item |
+| Escape | Close, focus the trigger |
+| Tab | Close, focus the trigger |
+
+Opening with the pointer focuses the menu itself, so the arrow keys work straight away. Moving the pointer
+over an item highlights it. Opening by hover moves no focus.
+
+<Canvas of={MenuStories.KeyboardNavigation} />
+
+### `composite={false}`
+
+Not every popup is a menu in the ARIA sense. For a list of links or buttons, set `composite={false}`: there
+are no `menu` roles and no arrow-key handling, the trigger drops `aria-haspopup`, and the items are ordinary
+tab stops, so Tab moves through them. Moving focus out of the popup closes it.
+
+<Canvas of={MenuStories.NotComposite} />
+
+`tabIndex` is the tab index of the menu list, the element that receives focus when the menu opens by pointer.
+The default `-1` keeps it out of the tab order.
+
+<Canvas of={MenuStories.ListInTabOrder} />
+
+## Positioning
+
+`side` (`top`, `right`, `bottom`, `left`; default `bottom`) and `align` (`start`, `center`, `end`; default
+`start`) choose the preferred placement. `sideOffset` is the distance from the anchor and `alignOffset`
+slides the menu along the side.
+
+<Canvas of={MenuStories.Sides} />
+<Canvas of={MenuStories.Alignments} />
+
+### Collisions
+
+When there is not enough room, `flip` (default on) moves the menu to the opposite side and `shift`
+(default on) slides it along the side so it stays inside the boundary. `boundary` replaces the default
+(the clipping ancestors of the anchor) with an element, several elements or a ref. `hideWhenDetached` hides the
+menu while its anchor is scrolled out of view. `onPlacementChange({ side, align })` fires when the final
+placement changes.
+
+<Canvas of={MenuStories.FlipAndShift} />
+<Canvas of={MenuStories.Boundary} />
+<Canvas of={MenuStories.HideWhenDetached} />
+
+### Strategy and anchors
+
+`strategy` is `absolute` (default) or `fixed`; use `fixed` when the anchor sits in a fixed container.
+`anchor` on `Positioner` points the menu somewhere other than the trigger: an element, a ref, or a virtual
+element (any object with `getBoundingClientRect`). Without a trigger, that is how a context menu works.
+
+<Canvas of={MenuStories.FixedStrategy} />
+<Canvas of={MenuStories.ContextMenu} />
+
+`arrow` on `Positioner` lets you bring your own arrow element instead of `PrxMenu.Arrow`.
+
+## Mounting and stacking
+
+`appendTo="body"` (default) renders in a portal on `document.body`, so parents with `overflow`, `transform`
+or their own stacking context cannot clip it. `appendTo="self"` renders in place.
+
+`baseZIndex` (default `1050`, above the dialog and drawer defaults and below tooltips) and `autoZIndex`
+(default on) set where the menu sits. Both can be set on `Root` as defaults for the positioner, and overridden
+on `Positioner`. With `autoZIndex`, a menu opened later is placed above earlier ones.
+
+<Canvas of={MenuStories.AppendToSelf} />
+<Canvas of={MenuStories.BaseZIndex} />
+
+## Custom content
+
+`usePrxMenu()` gives any component inside the menu `open`, `setOpen` and `close`.
+
+<Canvas of={MenuStories.CustomContentWithHook} />
+
+## Unstyled
+
+`unstyled` on `Root` removes the default look of every part. Individual parts accept their own `unstyled`,
+and on `Positioner` it removes the default motion. Positioning is never removed. Highlighted items carry
+`data-highlighted`, checked items `data-checked` and disabled items `data-disabled`, so you can style every
+state.
+
+<Canvas of={MenuStories.Unstyled} />
+
+## Accessibility
+
+- The trigger has `aria-haspopup="menu"`, `aria-expanded` and, while open, `aria-controls`. The list is
+  `role="menu"`, named by the trigger (`aria-labelledby`).
+- Items are `menuitem`, `menuitemcheckbox` or `menuitemradio`; groups are named by their `Label`.
+- With `composite={false}` the roles are dropped and the popup is a plain disclosure.
+- The highlighted item is the focused item (real focus, not `aria-activedescendant`).
+- Give icon-only triggers an `aria-label`.
+- `prefers-reduced-motion` removes the animation, and `forced-colors` uses system colors for the highlight.
+
+## Theming
+
+Light and dark are available from the **Theme** toolbar item. See [Theming](?path=/docs/components-menu-theming--docs).
+
+<Canvas of={MenuStories.LightTheme} />
+<Canvas of={MenuStories.DarkTheme} />
+
+## Interaction tests
+
+These stories run in the Interactions panel and with the Storybook test runner:
+
+- `OpensOnClickWithMenuSemantics`, `GroupsAreLabelled`
+- `ClosesOnEscapeAndReturnsFocus`, `ClosesOnOutsidePress`, `ClosesOnTabAndReturnsToTrigger`
+- `ArrowDownAndArrowUpOpenAtEitherEnd`, `ArrowKeysHomeAndEndMoveFocus`, `TypeaheadJumpsToMatchingItem`
+- `DisabledItemsAreSkipped`
+- `SelectsWithEnterAndClosesTheMenu`, `SelectsWithClick`, `StaysOpenWhenCloseOnSelectIsFalse`, `PreventDefaultKeepsTheMenuOpen`
+- `CheckboxAndRadioItemsToggleAndStayOpen`
+- `OpensOnHoverAndStaysWhilePointerIsOnTheMenu`, `ClickingAHoverOpenedMenuPinsIt`
+- `NotCompositeHasNoMenuRoles`, `FlipsWhenThereIsNoRoom`, `ContextMenuOpensAtTheAnchor`, `UnstyledMarksEveryPart`

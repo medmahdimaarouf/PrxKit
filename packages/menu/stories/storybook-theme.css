@@ -1,0 +1,487 @@
+/*
+ * Stand-in tokens for the drawer stories.
+ * Replace this import with your real token stylesheet once the
+ * --prx-* names below are mapped to it (see doc/Theming.mdx).
+ */
+
+:root {
+  color-scheme: light;
+  --prx-color-bg: #f5f6f8;
+  --prx-color-surface: #ffffff;
+  --prx-color-surface-sunken: #eef0f3;
+  --prx-color-text: #14181f;
+  --prx-color-text-muted: #5b6573;
+  --prx-color-border: #dde1e7;
+  --prx-color-overlay: rgb(12 16 24 / 0.45);
+  --prx-color-primary: #2f5bea;
+  --prx-color-primary-contrast: #ffffff;
+  --prx-color-danger: #c2362b;
+  --prx-color-focus-ring: #2f5bea;
+  --prx-shadow-overlay: 0 18px 48px rgb(12 16 24 / 0.24);
+  --prx-radius-md: 0.5rem;
+  --prx-radius-lg: 0.75rem;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --prx-color-bg: #0e1116;
+  --prx-color-surface: #171b22;
+  --prx-color-surface-sunken: #1e232c;
+  --prx-color-text: #e8ebf0;
+  --prx-color-text-muted: #9aa4b2;
+  --prx-color-border: #2a303a;
+  --prx-color-overlay: rgb(0 0 0 / 0.62);
+  --prx-color-primary: #7b97ff;
+  --prx-color-primary-contrast: #0b1020;
+  --prx-color-danger: #ff7b6f;
+  --prx-color-focus-ring: #7b97ff;
+  --prx-shadow-overlay: 0 18px 48px rgb(0 0 0 / 0.55);
+}
+
+/* ---- demo page ---------------------------------------------------------- */
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+.story-page {
+  min-height: 100vh;
+  background: var(--prx-color-bg);
+  color: var(--prx-color-text);
+}
+
+.story-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1.5rem;
+  background: var(--prx-color-surface);
+  border-bottom: 1px solid var(--prx-color-border);
+}
+
+.story-bar[data-fixed] {
+  position: fixed;
+  inset: 0 0 auto 0;
+}
+
+.story-bar[data-fixed] + .story-main {
+  padding-top: 5rem;
+}
+
+.story-main {
+  max-width: 44rem;
+  padding: 2rem 1.5rem;
+}
+
+.story-main h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.5rem;
+}
+
+.story-main p {
+  margin: 0 0 1rem;
+  color: var(--prx-color-text-muted);
+  line-height: 1.55;
+}
+
+.story-row {
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.5rem;
+  background: var(--prx-color-surface);
+  border: 1px solid var(--prx-color-border);
+  border-radius: var(--prx-radius-md);
+}
+
+.story-interactive {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  background: var(--prx-color-surface-sunken);
+  border-radius: var(--prx-radius-md);
+}
+
+.story-interactive p {
+  flex: 1 1 100%;
+  margin: 0;
+}
+
+/* ---- controls used inside the drawer ------------------------------------ */
+
+.story-btn {
+  padding: 0.5rem 0.9rem;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--prx-color-text);
+  background: var(--prx-color-surface);
+  border: 1px solid var(--prx-color-border);
+  border-radius: var(--prx-radius-md);
+  cursor: pointer;
+}
+
+.story-btn:hover {
+  background: var(--prx-color-surface-sunken);
+}
+
+.story-btn:focus-visible,
+.story-field input:focus-visible,
+.story-field select:focus-visible,
+.story-icon-btn:focus-visible {
+  outline: 2px solid var(--prx-color-focus-ring);
+  outline-offset: 2px;
+}
+
+.story-btn--primary {
+  color: var(--prx-color-primary-contrast);
+  background: var(--prx-color-primary);
+  border-color: transparent;
+}
+
+.story-btn--primary:hover {
+  background: var(--prx-color-primary);
+  filter: brightness(1.08);
+}
+
+.story-btn--danger {
+  margin-right: auto;
+  color: var(--prx-color-danger);
+  background: transparent;
+  border-color: transparent;
+}
+
+.story-btn[disabled] {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.story-icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  color: var(--prx-color-text-muted);
+  background: transparent;
+  border: 0;
+  border-radius: var(--prx-radius-md);
+  cursor: pointer;
+}
+
+.story-icon-btn:hover {
+  color: var(--prx-color-text);
+  background: var(--prx-color-surface-sunken);
+}
+
+.story-dl {
+  display: grid;
+  gap: 0.9rem;
+  margin: 0;
+}
+
+.story-dl dt {
+  font-size: 0.8125rem;
+  color: var(--prx-color-text-muted);
+}
+
+.story-dl dd {
+  margin: 0.15rem 0 0;
+}
+
+.story-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.story-form fieldset {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.story-form legend {
+  margin-bottom: 0.5rem;
+  padding: 0;
+  font-weight: 600;
+}
+
+.story-field {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.story-field input,
+.story-field select {
+  padding: 0.5rem 0.65rem;
+  font: inherit;
+  color: var(--prx-color-text);
+  background: var(--prx-color-surface);
+  border: 1px solid var(--prx-color-border);
+  border-radius: var(--prx-radius-md);
+}
+
+.story-check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9375rem;
+}
+
+.story-list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.story-list li {
+  padding: 0.6rem 0.75rem;
+  background: var(--prx-color-surface-sunken);
+  border-radius: var(--prx-radius-md);
+  font-size: 0.9375rem;
+}
+
+.story-actions {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.story-actions .story-btn {
+  text-align: left;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---- tooltip story additions --------------------------------------------- */
+
+html[data-theme] body {
+  background: var(--prx-color-bg);
+}
+
+.story-stage {
+  box-sizing: border-box;
+  padding: 1.5rem;
+  background: var(--prx-color-bg);
+  color: var(--prx-color-text);
+}
+
+.story-center {
+  display: grid;
+  min-height: 18rem;
+  place-items: center;
+}
+
+.story-row-gap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.story-cross {
+  display: grid;
+  grid-template-columns: repeat(3, max-content);
+  gap: 5rem 6rem;
+  justify-content: center;
+  padding: 5rem 8rem;
+}
+
+.story-cross > :nth-child(1) { grid-column: 2; }
+.story-cross > :nth-child(2) { grid-column: 1; }
+.story-cross > :nth-child(3) { grid-column: 3; }
+.story-cross > :nth-child(4) { grid-column: 2; }
+
+.story-align-grid {
+  display: grid;
+  grid-template-columns: repeat(3, max-content);
+  gap: 5rem 6rem;
+  justify-content: center;
+  padding: 5rem 6rem;
+}
+
+.story-scrollbox {
+  position: relative;
+  width: 22rem;
+  height: 14rem;
+  overflow: auto;
+  border: 1px solid var(--prx-color-border);
+  border-radius: var(--prx-radius-md);
+  background: var(--prx-color-surface);
+}
+
+.story-scrollbox-inner {
+  display: grid;
+  gap: 2.5rem;
+  justify-items: center;
+  padding: 3rem 1rem;
+  min-height: 34rem;
+}
+
+.story-edge-top {
+  display: flex;
+  justify-content: space-between;
+  margin: -1rem -1rem 0;
+}
+
+.story-tip-title {
+  font-weight: 600;
+}
+
+.story-tip-body {
+  margin-top: 0.25rem;
+  opacity: 0.8;
+}
+
+.story-dot {
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-inline: 2rem;
+  border-radius: 50%;
+  background: var(--prx-color-primary);
+}
+
+.story-hover-area {
+  display: grid;
+  width: 24rem;
+  height: 10rem;
+  place-items: center;
+  border: 1px dashed var(--prx-color-border);
+  border-radius: var(--prx-radius-md);
+  color: var(--prx-color-text-muted);
+  font-size: 0.875rem;
+}
+
+.story-fixed-bar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.75rem 1.5rem;
+  background: var(--prx-color-surface);
+  border-bottom: 1px solid var(--prx-color-border);
+}
+
+.story-btn--outlined {
+  background: transparent;
+  border-color: var(--prx-color-border-strong, var(--prx-color-border));
+}
+
+/* Fully custom look for the `unstyled` stories: only structure comes from the component. */
+.custom-tooltip-popup {
+  padding: 0.5rem 0.75rem;
+  color: #3b2400;
+  background: #ffd36b;
+  border: 2px solid #3b2400;
+  border-radius: 0.25rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.custom-tooltip-arrow {
+  width: 0.625rem;
+  height: 0.625rem;
+  background: #ffd36b;
+  border-right: 2px solid #3b2400;
+  border-bottom: 2px solid #3b2400;
+  transform: rotate(45deg);
+}
+
+/* ---- menu story additions ------------------------------------------------ */
+
+.story-menu-icon {
+  display: inline-block;
+}
+
+.story-w-40 {
+  width: 10rem;
+}
+
+.story-w-56 {
+  width: 14rem;
+}
+
+.story-scrollbox--tall {
+  height: 18rem;
+}
+
+.story-context-area {
+  display: grid;
+  width: 26rem;
+  height: 12rem;
+  place-items: center;
+  border: 1px dashed var(--prx-color-border);
+  border-radius: var(--prx-radius-md);
+  color: var(--prx-color-text-muted);
+  font-size: 0.875rem;
+  user-select: none;
+}
+
+.story-shortcut {
+  margin-inline-start: auto;
+  padding-inline-start: 1.5rem;
+  color: var(--prx-color-text-muted);
+  font-size: 0.75rem;
+}
+
+/* Fully custom look for the `unstyled` stories: only structure comes from the component. */
+.custom-menu-popup {
+  min-width: 11rem;
+  padding: 0.25rem;
+  color: #2a1a00;
+  background: #fff3cf;
+  border: 2px solid #2a1a00;
+  border-radius: 0.25rem;
+}
+
+.custom-menu-item {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.4rem 0.6rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: default;
+  outline: none;
+}
+
+.custom-menu-item[data-highlighted],
+.custom-menu-item:focus {
+  color: #fff3cf;
+  background: #2a1a00;
+}
+
+.custom-menu-item[data-disabled] {
+  opacity: 0.45;
+}
+
+.custom-menu-label {
+  padding: 0.35rem 0.6rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.custom-menu-separator {
+  height: 2px;
+  margin: 0.25rem 0;
+  background: #2a1a00;
+}
